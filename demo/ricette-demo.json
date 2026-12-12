@@ -47,7 +47,8 @@
       "Infornare a 180° per 50 minuti"
     ],
     "note": "Continuare a mescolare per tutto il procedimento",
-    "file_origine": "1 Ciambellone soffice al Limone.pdf"
+    "file_origine": "1 Ciambellone soffice al Limone.pdf",
+    "numero": 1
   },
   {
     "titolo": "Crostata cremosa al Cioccolato",
@@ -109,7 +110,8 @@
       "Decorare con strisce di frolla e infornare a 180° per 40 minuti"
     ],
     "note": "Al punto 6 disporre la pellicola in modo che sia a contatto con la crema\nAl punto 8 tenere da parte la frolla necessaria per la decorazione",
-    "file_origine": "1 Crostata cremosa al Cioccolato.pdf"
+    "file_origine": "1 Crostata cremosa al Cioccolato.pdf",
+    "numero": 2
   },
   {
     "titolo": "Tiramistelle",
@@ -162,7 +164,8 @@
       "Decorare con il cacao o con i restanti pan di stelle"
     ],
     "note": "Al punto 3, unire in modo delicato, per non smontare panna e albumi\nAi punti 4 e 5 lasciare qualche biscotto per la decorazione finale",
-    "file_origine": "1 Tiramistelle.pdf"
+    "file_origine": "1 Tiramistelle.pdf",
+    "numero": 3
   },
   {
     "titolo": "Torta Mocaccina",
@@ -226,7 +229,8 @@
       "Versarlo post cottura fino a riempimento e decorare con un disegno a ragnatela"
     ],
     "note": "Al punto 7 tenere da parte un po’ di crema per la decorazione\nAl punto 8 lasciare lo spazio necessario per versare il composto del punto 10 a fine cottura",
-    "file_origine": "1 Torta Mocaccina.pdf"
+    "file_origine": "1 Torta Mocaccina.pdf",
+    "numero": 4
   },
   {
     "titolo": "Tris ai Tre Cioccolati",
@@ -280,7 +284,8 @@
       "Ripetere il procedimento con il cioccolato al latte e poi con il cioccolato bianco"
     ],
     "note": "Per le monoporzioni partire dal punto 2 con il cioccolato bianco e proseguire fino al fondente.\nConcludere con la base di biscotti del punto 1, da inserire prima di mettere in freezer la mousse fondente",
-    "file_origine": "1 Tris ai Tre Cioccolati.pdf"
+    "file_origine": "1 Tris ai Tre Cioccolati.pdf",
+    "numero": 5
   },
   {
     "titolo": "Biscotti al Burro",
@@ -332,7 +337,8 @@
       "Stendere e infornare a 180º per 15 minuti"
     ],
     "note": "Al punto 4, aggiungere un goccio di latte se l’impasto risulta secco",
-    "file_origine": "2 Biscotti al Burro.pdf"
+    "file_origine": "2 Biscotti al Burro.pdf",
+    "numero": 6
   },
   {
     "titolo": "Biscotti di Pan di Zenzero",
@@ -388,7 +394,8 @@
       "Stendere l’impasto e infornare a 170º per 15 minuti"
     ],
     "note": "Concluso il punto 3 il composto deve avere una consistenza sabbiosa",
-    "file_origine": "2 Biscotti di Pan di Zenzero.pdf"
+    "file_origine": "2 Biscotti di Pan di Zenzero.pdf",
+    "numero": 7
   },
   {
     "titolo": "Cinnamon Rolls",
@@ -456,7 +463,8 @@
       "Aggiungere un goccio di latte se necassario e versare il topping sui rolls ancora caldi"
     ],
     "note": "Ai punti 6 e 10 il burro dev’essere molto morbido ma non fuso\nMeglio se lo Zucchero di canna è grezzo",
-    "file_origine": "2 Cinnamon Rolls.pdf"
+    "file_origine": "2 Cinnamon Rolls.pdf",
+    "numero": 8
   },
   {
     "titolo": "Cupcakes",
@@ -508,7 +516,8 @@
       "Infornare a 180° per 15 minuti"
     ],
     "note": "Appena sfornati sono molto morbidi",
-    "file_origine": "2 Cupcakes.pdf"
+    "file_origine": "2 Cupcakes.pdf",
+    "numero": 9
   },
   {
     "titolo": "Pancakes",
@@ -555,7 +564,8 @@
       "Farcire a piacimento"
     ],
     "note": "Al punto 2, il lievito può essere sostituito con 1 cucchiaino di bicarbonate + 1 di aceto",
-    "file_origine": "2 Pancakes.pdf"
+    "file_origine": "2 Pancakes.pdf",
+    "numero": 10
   },
   {
     "titolo": "Waffles",
@@ -597,7 +607,8 @@
       "Riscaldare la piastra e cuocere ogni waffles per 3 minuti circa"
     ],
     "note": "",
-    "file_origine": "2 Waffles.pdf"
+    "file_origine": "2 Waffles.pdf",
+    "numero": 11
   },
   {
     "titolo": "Pan di Spagna al Cioccolato",
@@ -649,7 +660,8 @@
       "Infornare a 180° per 1 ora"
     ],
     "note": "",
-    "file_origine": "3 Pan di Spagna al Cioccolato.pdf"
+    "file_origine": "3 Pan di Spagna al Cioccolato.pdf",
+    "numero": 12
   },
   {
     "titolo": "Crema Nutella e Mascarpone",
@@ -682,7 +694,8 @@
       "Incorporare la panna montata al punto 1 con movimenti dal basso verso l’alto"
     ],
     "note": "",
-    "file_origine": "4 Crema Nutella e Mascarpone.pdf"
+    "file_origine": "4 Crema Nutella e Mascarpone.pdf",
+    "numero": 13
   },
   {
     "titolo": "Frosting al Mascarpone",
@@ -720,7 +733,8 @@
       "Aggiungere i coloranti se necessario"
     ],
     "note": "",
-    "file_origine": "5 Frosting al Mascarpone.pdf"
+    "file_origine": "5 Frosting al Mascarpone.pdf",
+    "numero": 14
   },
   {
     "titolo": "Ghiaccia Reale",
@@ -752,7 +766,8 @@
       "Aggiungere i coloranti se necassario"
     ],
     "note": "Aggiungere ulteriore zucchero a velo fino a raggiungere la consistenza desiderata",
-    "file_origine": "5 Ghiaccia Reale.pdf"
+    "file_origine": "5 Ghiaccia Reale.pdf",
+    "numero": 15
   },
   {
     "titolo": "Glassa a Specchio",
@@ -798,6 +813,7 @@
       "Aggiungere i coloranti se necessario"
     ],
     "note": "",
-    "file_origine": "5 Glassa a Specchio.pdf"
+    "file_origine": "5 Glassa a Specchio.pdf",
+    "numero": 16
   }
 ]

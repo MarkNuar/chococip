@@ -316,3 +316,8 @@ textarea.riga-in { resize: none; overflow: hidden; line-height: 1.45; display: b
 .ingr li.sotto { color: var(--teal-scuro); font-size: 16px; padding-top: 8px; }
 @media (min-width: 640px) { .ingr li.sotto { break-before: column; border-top: 1.5px dotted var(--rosa-linea); } }
 @media print { .ingr li.sotto { break-before: column; border-top: 1.5px dotted var(--rosa-linea); } }
+
+@media (max-width: 520px) {
+  #condividi span:not(.ic), #stampa span:not(.ic) { display: none; }
+  #condividi, #stampa { padding: 6px 14px; }
+}

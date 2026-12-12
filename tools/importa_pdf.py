@@ -164,6 +164,8 @@ def main():
         except Exception as e:  # noqa
             errori.append(f.name)
             print(f"ERR {f.name}: {e}", file=sys.stderr)
+    for i, r in enumerate(ricette, 1):
+        r["numero"] = i   # solo per la demo: su Supabase il numero lo assegna il database
     Path(a.out).write_text(to_sql(ricette), encoding="utf-8")
     if a.json:
         Path(a.json).write_text(json.dumps(ricette, ensure_ascii=False, indent=2), encoding="utf-8")

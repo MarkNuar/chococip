@@ -24,6 +24,18 @@ let ignoraProssimo = false;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+// Link leggibili e stabili: "#/r/biscotti-al-burro-12" (nome + numero univoco).
+// Conta solo il numero finale: se il nome cambia, i link vecchi funzionano ancora.
+const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "ricetta";
+const chiave = (r) => (r.numero != null ? `${slug(r.titolo)}-${r.numero}` : encodeURIComponent(r.id));
+const linkRicetta = (r) => `#/r/${chiave(r)}`;
+const linkModifica = (r) => `#/modifica/${chiave(r)}`;
+function trovaRicetta(param) {
+  const p = decodeURIComponent(param || "");
+  const m = p.match(/(?:^|-)(\d+)$/);
+  return (m && stato.ricette.find((x) => String(x.numero) === m[1]))
+    || stato.ricette.find((x) => String(x.id) === p) || null;
+}
 const iconaRicetta = (r) => (CATEGORIE.find((c) => r.tags.some((t) => norm(t) === norm(c.tag))) || {}).icon || "ciambella";
 
 function toast(msg) {
@@ -205,7 +217,7 @@ function vistaHome(params) {
     app.querySelector("#count").textContent =
       lista.length === 1 ? "1 ricetta" : `${lista.length} ricette`;
     app.querySelector("#grid").innerHTML = lista.length ? lista.map((r) => `
-      <a class="mini" href="#/r/${encodeURIComponent(r.id)}">
+      <a class="mini" href="${linkRicetta(r)}">
         ${icon(iconaRicetta(r), "mini-ic")}
         <span class="mini-body">
           <span class="mini-title">${esc(r.titolo)}</span>
@@ -240,21 +252,24 @@ function testataCard() {
 }
 
 function vistaRicetta(id) {
-  const r = stato.ricette.find((x) => String(x.id) === decodeURIComponent(id || ""));
+  const r = trovaRicetta(id);
   if (!r) {
     app.innerHTML = `<div class="card msg"><h2 class="script">Ricetta non trovata</h2>
       <p><a href="#/">Torna a tutte le ricette</a></p></div>`;
     return;
   }
   document.title = `${r.titolo} · ${NOME_SITO}`;
+  // indirizzo canonico (es. dopo un cambio di nome)
+  if (location.hash !== linkRicetta(r)) { history.replaceState(null, "", linkRicetta(r)); ultimoHash = location.hash; }
   const P = leggiPorzioni(r.porzioni);
 
   app.innerHTML = `
     <div class="toolbar no-print">
       <a class="btn ghost" href="#/" id="indietro">${icon("indietro")}<span>Ricette</span></a>
       <span class="spacer"></span>
-      <button class="btn ghost" id="stampa">${icon("stampa")}<span>Stampa</span></button>
-      ${stato.editor ? `<a class="btn" href="#/modifica/${encodeURIComponent(r.id)}">${icon("matita")}<span>Modifica</span></a>` : ""}
+      <button class="btn ghost" id="condividi" aria-label="Condividi">${icon("condividi")}<span>Condividi</span></button>
+      <button class="btn ghost" id="stampa" aria-label="Stampa">${icon("stampa")}<span>Stampa</span></button>
+      ${stato.editor ? `<a class="btn" href="${linkModifica(r)}">${icon("matita")}<span>Modifica</span></a>` : ""}
     </div>
     <article class="card recipe">
       ${testataCard()}
@@ -330,6 +345,15 @@ function vistaRicetta(id) {
   }
 
   app.querySelector("#stampa").onclick = () => window.print();
+  app.querySelector("#condividi").onclick = async () => {
+    const url = location.href.split("#")[0] + linkRicetta(r);
+    if (navigator.share) {
+      try { await navigator.share({ title: r.titolo, text: `${r.titolo} · ${NOME_SITO}`, url }); } catch { /* annullato */ }
+      return;
+    }
+    try { await navigator.clipboard.writeText(url); toast("Link copiato!"); }
+    catch { prompt("Copia il link della ricetta:", url); }
+  };
   app.querySelector("#indietro").onclick = (e) => {
     if (sessionStorage.getItem("ricettario-nav")) { // torna alla lista con i filtri di prima
       e.preventDefault(); history.back();
@@ -379,7 +403,7 @@ function vistaAccedi(params) {
 // ------------------------------------------------------------ EDITOR
 function vistaEditor(id) {
   if (!stato.editor) return vai(`#/accedi?ritorno=${encodeURIComponent(location.hash)}`);
-  const orig = id ? stato.ricette.find((x) => String(x.id) === decodeURIComponent(id)) : null;
+  const orig = id ? trovaRicetta(id) : null;
   if (id && !orig) return vai("#/");
   document.title = `${orig ? "Modifica" : "Nuova ricetta"} · ${NOME_SITO}`;
 
@@ -432,7 +456,7 @@ function vistaEditor(id) {
       <p class="errore" id="err" hidden></p>
       <div class="actions">
         <button class="btn" type="submit" id="salva">Salva</button>
-        <a class="btn ghost" href="${orig ? `#/r/${encodeURIComponent(orig.id)}` : "#/"}">Annulla</a>
+        <a class="btn ghost" href="${orig ? linkRicetta(orig) : "#/"}">Annulla</a>
         ${orig ? `<span class="spacer"></span><button type="button" class="btn danger" id="elimina">Elimina</button>` : ""}
       </div>
     </form>`;
@@ -575,7 +599,7 @@ function vistaEditor(id) {
       stato.ricette.sort((a, z) => a.titolo.localeCompare(z.titolo, "it"));
       editorSporco = false;
       toast(orig ? "Ricetta aggiornata." : "Ricetta aggiunta.");
-      vai(`#/r/${encodeURIComponent(salvata.id)}`);
+      vai(linkRicetta(salvata));
     } catch (ex) {
       err.textContent = ex.message; err.hidden = false;
       btn.disabled = false; btn.textContent = "Salva";

@@ -4,6 +4,7 @@
 -- 1) Tabella ricette -------------------------------------------------------
 create table if not exists public.recipes (
   id            uuid primary key default gen_random_uuid(),
+  numero        bigint generated always as identity unique,  -- usato nei link: /r/nome-ricetta-<numero>
   titolo        text not null check (length(trim(titolo)) > 0),
   tags          text[] not null default '{}',
   porzioni      text not null default '',

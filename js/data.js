@@ -2,11 +2,12 @@
 const CFG = window.RICETTARIO_CONFIG || {};
 export const DEMO = !(CFG.supabaseUrl && CFG.supabaseKey);
 
-const CAMPI = "id,titolo,tags,porzioni,ingredienti,passi,note,file_origine,creata_il,modificata_il,modificata_da";
+const CAMPI = "id,numero,titolo,tags,porzioni,ingredienti,passi,note,file_origine,creata_il,modificata_il,modificata_da";
 
 function normalizza(r) {
   return {
     id: r.id,
+    numero: r.numero ?? null,
     titolo: r.titolo || "",
     tags: Array.isArray(r.tags) ? r.tags : [],
     porzioni: r.porzioni || "",
@@ -81,7 +82,7 @@ function traduciErrore(msg = "") {
 
 // ---------------------------------------------------------------- Demo
 function creaDemo() {
-  const KEY = "ricettario-demo-v2";
+  const KEY = "ricettario-demo-v3";
   const KEY_U = "ricettario-demo-utente";
   let listeners = [];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
@@ -95,7 +96,7 @@ function creaDemo() {
     if (!memoria) {
       const res = await fetch("demo/ricette-demo.json");
       const base = res.ok ? await res.json() : [];
-      memoria = base.map((r) => normalizza({ ...r, id: uid(), creata_il: new Date().toISOString() }));
+      memoria = base.map((r, i) => normalizza({ ...r, id: uid(), numero: r.numero ?? i + 1, creata_il: new Date().toISOString() }));
       scrivi(memoria);
     }
     return memoria;
@@ -115,7 +116,8 @@ function creaDemo() {
         out = normalizza({ ...all[i], ...r, modificata_il: now, modificata_da: utente?.email });
         all[i] = out;
       } else {
-        out = normalizza({ ...r, id: uid(), creata_il: now, modificata_il: now, modificata_da: utente?.email });
+        const numero = Math.max(0, ...all.map((x) => x.numero || 0)) + 1;
+        out = normalizza({ ...r, id: uid(), numero, creata_il: now, modificata_il: now, modificata_da: utente?.email });
         all.push(out);
       }
       scrivi(all);
