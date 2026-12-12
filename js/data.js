@@ -81,7 +81,7 @@ function traduciErrore(msg = "") {
 
 // ---------------------------------------------------------------- Demo
 function creaDemo() {
-  const KEY = "ricettario-demo-v1";
+  const KEY = "ricettario-demo-v2";
   const KEY_U = "ricettario-demo-utente";
   let listeners = [];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));

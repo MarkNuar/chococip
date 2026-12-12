@@ -285,7 +285,7 @@
   {
     "titolo": "Biscotti al Burro",
     "tags": [
-      "Piccola pasticceria"
+      "Dolcetti"
     ],
     "porzioni": "30 biscotti",
     "ingredienti": [
@@ -337,7 +337,7 @@
   {
     "titolo": "Biscotti di Pan di Zenzero",
     "tags": [
-      "Piccola pasticceria"
+      "Dolcetti"
     ],
     "porzioni": "30 biscotti",
     "ingredienti": [
@@ -393,7 +393,7 @@
   {
     "titolo": "Cinnamon Rolls",
     "tags": [
-      "Piccola pasticceria"
+      "Dolcetti"
     ],
     "porzioni": "18 rolls",
     "ingredienti": [
@@ -461,7 +461,7 @@
   {
     "titolo": "Cupcakes",
     "tags": [
-      "Piccola pasticceria"
+      "Dolcetti"
     ],
     "porzioni": "12 cupcakes",
     "ingredienti": [
@@ -513,7 +513,7 @@
   {
     "titolo": "Pancakes",
     "tags": [
-      "Piccola pasticceria"
+      "Dolcetti"
     ],
     "porzioni": "15 pancakes",
     "ingredienti": [
@@ -560,7 +560,7 @@
   {
     "titolo": "Waffles",
     "tags": [
-      "Piccola pasticceria"
+      "Dolcetti"
     ],
     "porzioni": "?",
     "ingredienti": [
@@ -654,7 +654,7 @@
   {
     "titolo": "Crema Nutella e Mascarpone",
     "tags": [
-      "Farciture"
+      "Farce"
     ],
     "porzioni": "2 strati da 21 cm",
     "ingredienti": [
@@ -687,7 +687,7 @@
   {
     "titolo": "Frosting al Mascarpone",
     "tags": [
-      "Coperture"
+      "Toppings"
     ],
     "porzioni": "12 cupcakes ?",
     "ingredienti": [
@@ -725,7 +725,7 @@
   {
     "titolo": "Ghiaccia Reale",
     "tags": [
-      "Coperture"
+      "Toppings"
     ],
     "porzioni": "80 biscotti",
     "ingredienti": [
@@ -757,7 +757,7 @@
   {
     "titolo": "Glassa a Specchio",
     "tags": [
-      "Coperture"
+      "Toppings"
     ],
     "porzioni": "8 persone",
     "ingredienti": [

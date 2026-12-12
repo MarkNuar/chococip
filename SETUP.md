@@ -3,7 +3,7 @@
 Interactive dessert recipe book in the style of the original PDF cards.
 Static site (GitHub Pages) + Supabase (database and login). No build step.
 
-- Browse by category (Torte, Piccola pasticceria, Basi, Farciture, Coperture) and by tag, search by name / ingredient / tag
+- Browse by category (Torte, Dolcetti, Basi, Farce, Toppings) and by tag, search by name / ingredient / tag
 - Recipe card styled like the PDFs, with a servings scaler (cake molds in `cm` scale by surface area) and print/PDF
 - Login-only add / edit / delete, with tags, reorderable ingredients and steps
 - Mobile-first, installable on the home screen ("Aggiungi a Home")
@@ -37,7 +37,7 @@ python tools/importa_pdf.py path/to/pdf/folder -o nuove.sql
 ```
 Paste `nuove.sql` in the Supabase SQL Editor. Re-importing the same file name updates the recipe instead of duplicating it
 (note: this overwrites any web edits to that recipe). Category = first number of the file name
-(1 Torte, 2 Piccola pasticceria, 3 Basi, 4 Farciture, 5 Coperture).
+(1 Torte, 2 Dolcetti, 3 Basi, 4 Farce, 5 Toppings).
 
 ## Files
 - `index.html`, `css/`, `js/` — the site (`app.js` views, `data.js` Supabase/demo data layer, `icons.js` doodle icons)

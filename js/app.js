@@ -7,10 +7,10 @@ const NOME_SITO = CFG.titolo || "Ricettario";
 // Categorie fisse (dal numero iniziale del nome file PDF). Sono normali tag.
 const CATEGORIE = [
   { tag: "Torte", icon: "torta" },
-  { tag: "Piccola pasticceria", icon: "pasticcino" },
+  { tag: "Dolcetti", icon: "pasticcino" },
   { tag: "Basi", icon: "base" },
-  { tag: "Farciture", icon: "farcitura" },
-  { tag: "Coperture", icon: "copertura" },
+  { tag: "Farce", icon: "farcitura" },
+  { tag: "Toppings", icon: "copertura" },
 ];
 const CAT_SET = new Set(CATEGORIE.map((c) => c.tag.toLowerCase()));
 
@@ -159,7 +159,7 @@ function vistaHome(params) {
 
   app.innerHTML = `
     <section class="home">
-      <h1 class="script home-title">Le nostre ricette</h1>
+      <h1 class="script home-title">ChocoCip</h1>
       <label class="search">
         ${icon("cerca")}
         <input type="search" id="q" value="${esc(testo)}" placeholder="Cerca per nome, ingrediente o tag" autocomplete="off" enterkeyhint="search">
@@ -615,6 +615,21 @@ window.addEventListener("hashchange", () => {
 window.addEventListener("beforeunload", (e) => { if (editorSporco) { e.preventDefault(); e.returnValue = ""; } });
 
 document.getElementById("brand-name").textContent = NOME_SITO;
+
+// Scroll massimo per la barra fissata su iOS (vedi "top-pin" in style.css).
+{
+  const top = document.querySelector(".top");
+  const root = document.documentElement;
+  let ultimo = -1;
+  const misura = () => {
+    const fine = Math.max(0, root.scrollHeight - root.clientHeight);
+    if (fine !== ultimo) { ultimo = fine; top.style.setProperty("--pin-end", fine + "px"); }
+  };
+  misura();
+  addEventListener("resize", misura);
+  addEventListener("load", misura);
+  if (window.ResizeObserver) new ResizeObserver(misura).observe(document.body);
+}
 document.getElementById("demo-banner").hidden = !DEMO;
 hydrateIcons(document);
 let avviato = false;

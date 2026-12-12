@@ -34,12 +34,35 @@ button { cursor: pointer; }
 .spacer { flex: 1; }
 
 /* ---------------------------------------------------------------- header */
+/*
+ * Barra in alto, sempre opaca. "Cap": il box si estende per --cap-h SOPRA la parte visibile
+ * (padding-top + margin-top negativo), così nei browser integrati con barra trasparente sopra
+ * la pagina (Telegram) quell'area è coperta dallo sfondo invece di mostrare la pagina.
+ */
 .top {
-  position: sticky; top: 0; z-index: 20;
+  --cap-h: 100vh;
+  position: sticky; top: calc(-1 * var(--cap-h)); z-index: 20;
+  margin-top: calc(-1 * var(--cap-h));
   display: flex; align-items: center; gap: 12px;
-  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
-  background: rgba(253, 246, 244, .92); backdrop-filter: blur(8px);
+  padding: calc(var(--cap-h) + 8px + env(safe-area-inset-top)) 16px 8px;
+  background: var(--bg);
   border-bottom: 1px solid var(--rosa-chiaro);
+  box-shadow: 0 6px 12px -10px rgba(207, 85, 85, .35);
+}
+/*
+ * Solo iOS/iPadOS (WebKit): niente sticky (WebKit non disegna la parte di un elemento sticky
+ * fuori dall'area visibile, quindi il "cap" sparirebbe). La barra resta nel flusso e una
+ * traslazione legata allo scroll la tiene ferma in alto. --pin-end = scroll massimo, misurato in app.js.
+ * -webkit-touch-callout esiste solo su iOS WebKit: gli altri browser restano su sticky.
+ */
+@keyframes top-pin { from { translate: 0 0; } to { translate: 0 var(--pin-end, 100000px); } }
+@supports (animation-timeline: scroll()) and (-webkit-touch-callout: none) {
+  .top {
+    position: relative; top: auto;
+    animation-name: top-pin; animation-duration: auto; animation-timing-function: linear;
+    animation-fill-mode: both; animation-timeline: scroll(root block);
+    animation-range: 0 var(--pin-end, 100000px);
+  }
 }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--rosa); }
 .brand-icon { width: 30px; height: 30px; }
@@ -68,7 +91,7 @@ main { max-width: 900px; margin: 0 auto; padding: 16px 12px; outline: none; }
 
 .cats {
   display: flex; gap: 8px; margin: 14px -12px 4px; padding: 2px 12px 8px;
-  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 12px; scrollbar-width: none;
 }
 .cats::-webkit-scrollbar { display: none; }
 .cat {
@@ -210,9 +233,10 @@ main { max-width: 900px; margin: 0 auto; padding: 16px 12px; outline: none; }
 .fab {
   position: fixed; right: calc(18px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom));
   width: 60px; height: 60px; border-radius: 50%; background: var(--rosa); color: #fff;
-  display: grid; place-items: center; font-size: 36px; line-height: 1; text-decoration: none;
-  box-shadow: 0 8px 22px rgba(207, 85, 85, .38); z-index: 30; font-family: system-ui, sans-serif;
+  display: grid; place-items: center; text-decoration: none;
+  box-shadow: 0 8px 22px rgba(207, 85, 85, .38); z-index: 30;
 }
+.fab svg { width: 28px; height: 28px; display: block; }
 .toast {
   position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
   background: var(--ink); color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 16px;

@@ -1,6 +1,6 @@
 # ChocoCip 🍰
 
-A small project for storing our sweet recipes: cakes, small pastries, cake bases, fillings and toppings.
+A small project for storing our sweet recipes: cakes, small sweets, cake bases, fillings and toppings.
 
 It's an interactive recipe book website (in Italian) that keeps the look of our original handwritten-style recipe cards. Recipes can be browsed by category and tag, searched by name or ingredient, scaled to different servings, and printed. Only authorized users can log in to add or edit recipes.
 

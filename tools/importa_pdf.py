@@ -8,7 +8,7 @@ Uso:
     python importa_pdf.py CARTELLA_PDF  [-o ricette.sql] [--json ricette.json]
 
 La categoria si legge dal primo numero nel nome del file:
-    1_ = Torte, 2_ = Piccola pasticceria, 3_ = Basi, 4_ = Farciture, 5_ = Coperture
+    1 = Torte, 2 = Dolcetti, 3 = Basi, 4 = Farce, 5 = Toppings
 Rieseguire lo script è sicuro: le ricette già importate (stesso nome file)
 vengono aggiornate, non duplicate.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pdfplumber
 
-CATEGORIE = {1: "Torte", 2: "Piccola pasticceria", 3: "Basi", 4: "Farciture", 5: "Coperture"}
+CATEGORIE = {1: "Torte", 2: "Dolcetti", 3: "Basi", 4: "Farce", 5: "Toppings"}
 HEADINGS = {"Ricetta", "Ingredienti", "Preparazione"}
 
 
