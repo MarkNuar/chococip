@@ -2,14 +2,25 @@
 const CFG = window.RICETTARIO_CONFIG || {};
 export const DEMO = !(CFG.supabaseUrl && CFG.supabaseKey);
 
-const CAMPI = "id,numero,titolo,tags,porzioni,ingredienti,passi,note,file_origine,creata_il,modificata_il,modificata_da";
+const CAMPI = "id,numero,titolo,categoria_id,porzioni,ingredienti,passi,note,file_origine,creata_il,modificata_il,modificata_da";
+
+// Categorie iniziali (id = numero iniziale dei file PDF). Usate dalla demo;
+// su Supabase sono nella tabella "categories".
+export const CATEGORIE_BASE = [
+  { id: 1, nome: "Torte", icona: "torta", ordine: 1 },
+  { id: 2, nome: "Dolcetti", icona: "pasticcino", ordine: 2 },
+  { id: 3, nome: "Basi", icona: "base", ordine: 3 },
+  { id: 4, nome: "Farce", icona: "farcitura", ordine: 4 },
+  { id: 5, nome: "Toppings", icona: "copertura", ordine: 5 },
+];
+const ordinaCat = (a, b) => (a.ordine - b.ordine) || (a.id - b.id);
 
 function normalizza(r) {
   return {
     id: r.id,
     numero: r.numero ?? null,
     titolo: r.titolo || "",
-    tags: Array.isArray(r.tags) ? r.tags : [],
+    categoria_id: r.categoria_id ?? null,
     porzioni: r.porzioni || "",
     ingredienti: Array.isArray(r.ingredienti) ? r.ingredienti : [],
     passi: Array.isArray(r.passi) ? r.passi : [],
@@ -37,7 +48,7 @@ async function creaSupabase() {
     },
     async salva(r) {
       const payload = {
-        titolo: r.titolo, tags: r.tags, porzioni: r.porzioni,
+        titolo: r.titolo, categoria_id: r.categoria_id, porzioni: r.porzioni,
         ingredienti: r.ingredienti, passi: r.passi, note: r.note,
       };
       const q = r.id
@@ -46,6 +57,17 @@ async function creaSupabase() {
       const { data, error } = await q;
       err(error);
       return normalizza(data);
+    },
+    async categorie() {
+      const { data, error } = await sb.from("categories").select("id,nome,icona,ordine").order("ordine").order("id");
+      err(error);
+      return data;
+    },
+    async aggiungiCategoria({ nome, icona }) {
+      const { data, error } = await sb.from("categories").insert({ nome, icona }).select("id,nome,icona,ordine").single();
+      if (error && /duplicate|unique/i.test(error.message)) throw new Error("Esiste già una categoria con questo nome.");
+      err(error);
+      return data;
     },
     async elimina(id) {
       const { error, count } = await sb.from("recipes").delete({ count: "exact" }).eq("id", id);
@@ -82,7 +104,8 @@ function traduciErrore(msg = "") {
 
 // ---------------------------------------------------------------- Demo
 function creaDemo() {
-  const KEY = "ricettario-demo-v3";
+  const KEY = "ricettario-demo-v4";
+  const KEY_C = "ricettario-demo-categorie-v1";
   const KEY_U = "ricettario-demo-utente";
   let listeners = [];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
@@ -122,6 +145,19 @@ function creaDemo() {
       }
       scrivi(all);
       return out;
+    },
+    async categorie() {
+      let c = null;
+      try { c = JSON.parse(localStorage.getItem(KEY_C)); } catch { /* ignora */ }
+      return [...(c || CATEGORIE_BASE)].sort(ordinaCat);
+    },
+    async aggiungiCategoria({ nome, icona }) {
+      const c = await this.categorie();
+      if (c.some((x) => x.nome.toLowerCase() === nome.toLowerCase())) throw new Error("Esiste già una categoria con questo nome.");
+      const nuova = { id: Math.max(0, ...c.map((x) => x.id)) + 1, nome, icona, ordine: 100 };
+      c.push(nuova);
+      try { localStorage.setItem(KEY_C, JSON.stringify(c)); } catch { /* ignora */ }
+      return nuova;
     },
     async elimina(id) {
       memoria = (await tutte()).filter((x) => x.id !== id);

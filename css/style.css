@@ -109,7 +109,6 @@ main { max-width: 900px; margin: 0 auto; padding: 16px 12px; outline: none; }
 .cat[aria-pressed="true"] .ic, .cat[aria-pressed="true"] small { color: #fff; }
 .cats.small { margin: 4px 0 10px; padding: 0; flex-wrap: wrap; overflow: visible; }
 
-.tagcloud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
 .chip {
   display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 2px 12px;
   border-radius: 999px; border: 1.5px solid #bfe9e7; background: var(--carta);
@@ -269,12 +268,6 @@ textarea.riga-in { resize: none; overflow: hidden; line-height: 1.45; display: b
 .titolo-in { display: block; width: 100%; border: 0; border-bottom: 1px solid #d9d2d2; background: transparent; outline: none; padding-top: 4px; }
 .titolo-in:focus { border-bottom-color: var(--rosa); }
 .ed-blocco { margin-top: 16px; display: flex; flex-direction: column; gap: 2px; }
-.tag-input {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0;
-  border-bottom: 1.5px dotted var(--rosa-linea); cursor: text;
-}
-#tag-chips { display: contents; }
-#tag-in { flex: 1; min-width: 140px; border: 0; outline: 0; background: transparent; min-height: 36px; font-size: 17px; }
 
 .ed-righe { display: flex; flex-direction: column; }
 .ed-riga { display: grid; align-items: end; gap: 6px; }
@@ -330,3 +323,21 @@ textarea.riga-in { resize: none; overflow: hidden; line-height: 1.45; display: b
 .sc-btn .ic { width: 18px; height: 18px; }
 .sc-btn .ic svg { stroke-width: 2.2; }
 .sc-btn:disabled { opacity: .35; cursor: default; }
+
+/* categoria nella pagina ricetta */
+.recipe-tags .chip .ic { width: 18px; height: 18px; }
+
+/* editor: nuova categoria */
+.cat.nuova { border-style: dashed; color: var(--rosa-scuro); }
+.nuova-cat {
+  margin: 4px 0 8px; padding: 4px 14px 14px; border-radius: 14px;
+  background: #fffafa; border: 1.5px dashed var(--rosa-linea);
+}
+.nuova-cat .actions { margin-top: 12px; }
+.icon-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-top: 4px; }
+.icon-pick button {
+  aspect-ratio: 1; border-radius: 12px; border: 1.5px solid var(--rosa-linea); background: var(--carta);
+  color: var(--rosa); padding: 9px; display: grid; place-items: center;
+}
+.icon-pick button .ic { width: 100%; height: 100%; }
+.icon-pick button[aria-pressed="true"] { background: var(--rosa); border-color: var(--rosa); color: #fff; }

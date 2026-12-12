@@ -21,6 +21,14 @@ export const ICONS = {
     <path d="M9.5 9.5L5.3 5.3"/>`),
   biscotto: svg(`<circle cx="12" cy="12" r="8"/><circle cx="9" cy="9.5" r=".9"/><circle cx="14.5" cy="9" r=".9"/>
     <circle cx="13" cy="14.5" r=".9"/><circle cx="8.8" cy="14" r=".9"/><circle cx="16" cy="13" r=".9"/>`),
+  caramella: svg(`<ellipse cx="12" cy="12" rx="4.6" ry="3.6"/><path d="M7.6 10.8L3.5 8v8l4.1-2.8M16.4 10.8L20.5 8v8l-4.1-2.8"/>
+    <path d="M10.5 9.2l-1 5.4M13.8 9.2l-1 5.4"/>`),
+  gelato: svg(`<path d="M8 11.5l4 9 4-9"/><path d="M7.2 11.5a4.8 4.8 0 1 1 9.6 0z"/><path d="M10 13.5l3 3M14 13.5l-2.2 2.2"/>`),
+  lecca: svg(`<circle cx="12" cy="9" r="5.5"/><path d="M12 9a2.2 2.2 0 1 1 2.2-2.2 3.6 3.6 0 0 1-3.6 3.6 5 5 0 0 1-5-5"/><path d="M12 14.5V21"/>`),
+  fetta: svg(`<path d="M3.5 17.5L20.5 9v8.5z"/><path d="M3.5 17.5L18 5.5l2.5 3.5"/><path d="M20.5 13.2L8 15.3"/>`),
+  coppa: svg(`<path d="M5 9h14l-1.5 5.5a5.6 5.6 0 0 1-11 0z"/><path d="M12 20v-3M8.5 20.5h7"/><path d="M7 9a5 3.4 0 0 1 10 0"/><circle cx="12" cy="4.4" r="1.2"/>`),
+  cornetto: svg(`<path d="M3.5 15.5c1.5-6 6-9 8.5-9s7 3 8.5 9c-2 1.5-4 .8-5-.5-1 1.6-2.3 2.3-3.5 2.3s-2.5-.7-3.5-2.3c-1 1.3-3 2-5 .5z"/>
+    <path d="M9.6 7.4l-1 7.6M14.4 7.4l1 7.6"/>`),
   cerca: svg(`<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>`),
   matita: svg(`<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M14 7l3 3"/>`),
   condividi: svg(`<path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M8 11H6a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 18 11h-2"/>`),
@@ -34,6 +42,10 @@ export const ICONS = {
   utente: svg(`<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>`),
   esci: svg(`<path d="M10 5H5.5v14H10"/><path d="M14 8l4 4-4 4M18 12H9"/>`),
 };
+
+// Icone tra cui scegliere per le categorie (la prima è quella predefinita).
+export const ICONE_CATEGORIA = ["caramella", "torta", "fetta", "pasticcino", "biscotto", "ciambella",
+  "cioccolato", "gelato", "lecca", "coppa", "cornetto", "base", "farcitura", "copertura"];
 
 export function icon(name, cls = "ic") {
   return `<span class="${cls}">${ICONS[name] || ""}</span>`;

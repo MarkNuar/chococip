@@ -1,9 +1,7 @@
 [
   {
     "titolo": "Ciambellone soffice al Limone",
-    "tags": [
-      "Torte"
-    ],
+    "categoria_id": 1,
     "porzioni": "stampo da 24 cm",
     "ingredienti": [
       {
@@ -52,9 +50,7 @@
   },
   {
     "titolo": "Crostata cremosa al Cioccolato",
-    "tags": [
-      "Torte"
-    ],
+    "categoria_id": 1,
     "porzioni": "8 persone",
     "ingredienti": [
       {
@@ -115,9 +111,7 @@
   },
   {
     "titolo": "Tiramistelle",
-    "tags": [
-      "Torte"
-    ],
+    "categoria_id": 1,
     "porzioni": "8 persone",
     "ingredienti": [
       {
@@ -169,9 +163,7 @@
   },
   {
     "titolo": "Torta Mocaccina",
-    "tags": [
-      "Torte"
-    ],
+    "categoria_id": 1,
     "porzioni": "8 persone o 12 monoporzioni",
     "ingredienti": [
       {
@@ -234,9 +226,7 @@
   },
   {
     "titolo": "Tris ai Tre Cioccolati",
-    "tags": [
-      "Torte"
-    ],
+    "categoria_id": 1,
     "porzioni": "8 persone o ? monoporzioni",
     "ingredienti": [
       {
@@ -289,9 +279,7 @@
   },
   {
     "titolo": "Biscotti al Burro",
-    "tags": [
-      "Dolcetti"
-    ],
+    "categoria_id": 2,
     "porzioni": "30 biscotti",
     "ingredienti": [
       {
@@ -342,9 +330,7 @@
   },
   {
     "titolo": "Biscotti di Pan di Zenzero",
-    "tags": [
-      "Dolcetti"
-    ],
+    "categoria_id": 2,
     "porzioni": "30 biscotti",
     "ingredienti": [
       {
@@ -399,9 +385,7 @@
   },
   {
     "titolo": "Cinnamon Rolls",
-    "tags": [
-      "Dolcetti"
-    ],
+    "categoria_id": 2,
     "porzioni": "18 rolls",
     "ingredienti": [
       {
@@ -468,9 +452,7 @@
   },
   {
     "titolo": "Cupcakes",
-    "tags": [
-      "Dolcetti"
-    ],
+    "categoria_id": 2,
     "porzioni": "12 cupcakes",
     "ingredienti": [
       {
@@ -521,9 +503,7 @@
   },
   {
     "titolo": "Pancakes",
-    "tags": [
-      "Dolcetti"
-    ],
+    "categoria_id": 2,
     "porzioni": "15 pancakes",
     "ingredienti": [
       {
@@ -569,9 +549,7 @@
   },
   {
     "titolo": "Waffles",
-    "tags": [
-      "Dolcetti"
-    ],
+    "categoria_id": 2,
     "porzioni": "?",
     "ingredienti": [
       {
@@ -612,9 +590,7 @@
   },
   {
     "titolo": "Pan di Spagna al Cioccolato",
-    "tags": [
-      "Basi"
-    ],
+    "categoria_id": 3,
     "porzioni": "3 strati da 21 cm",
     "ingredienti": [
       {
@@ -665,9 +641,7 @@
   },
   {
     "titolo": "Crema Nutella e Mascarpone",
-    "tags": [
-      "Farce"
-    ],
+    "categoria_id": 4,
     "porzioni": "2 strati da 21 cm",
     "ingredienti": [
       {
@@ -699,9 +673,7 @@
   },
   {
     "titolo": "Frosting al Mascarpone",
-    "tags": [
-      "Toppings"
-    ],
+    "categoria_id": 5,
     "porzioni": "12 cupcakes ?",
     "ingredienti": [
       {
@@ -738,9 +710,7 @@
   },
   {
     "titolo": "Ghiaccia Reale",
-    "tags": [
-      "Toppings"
-    ],
+    "categoria_id": 5,
     "porzioni": "80 biscotti",
     "ingredienti": [
       {
@@ -771,9 +741,7 @@
   },
   {
     "titolo": "Glassa a Specchio",
-    "tags": [
-      "Toppings"
-    ],
+    "categoria_id": 5,
     "porzioni": "8 persone",
     "ingredienti": [
       {

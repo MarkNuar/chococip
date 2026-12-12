@@ -7,8 +7,9 @@ Uso:
     pip install pdfplumber
     python importa_pdf.py CARTELLA_PDF  [-o ricette.sql] [--json ricette.json]
 
-La categoria si legge dal primo numero nel nome del file:
-    1 = Torte, 2 = Dolcetti, 3 = Basi, 4 = Farce, 5 = Toppings
+La categoria si legge dal primo numero nel nome del file ed è l'id della categoria
+nel database: 1 = Torte, 2 = Dolcetti, 3 = Basi, 4 = Farce, 5 = Toppings
+(le categorie aggiunte dal sito hanno id 6, 7, …: si vedono in Supabase → Table Editor → categories).
 Rieseguire lo script è sicuro: le ricette già importate (stesso nome file)
 vengono aggiornate, non duplicate.
 """
@@ -17,14 +18,14 @@ from pathlib import Path
 
 import pdfplumber
 
-CATEGORIE = {1: "Torte", 2: "Dolcetti", 3: "Basi", 4: "Farce", 5: "Toppings"}
+CATEGORIE = {1: "Torte", 2: "Dolcetti", 3: "Basi", 4: "Farce", 5: "Toppings"}  # solo per il riepilogo
 HEADINGS = {"Ricetta", "Ingredienti", "Preparazione"}
 
 
 def categoria_da_nome(nome: str):
-    # "2_Pancakes.pdf" oppure "xxxx-2_Pancakes.pdf"
+    """Id categoria dal numero iniziale: "2 Pancakes.pdf", "2_Pancakes.pdf"."""
     m = re.search(r"(?:^|[-_ ])(\d+)_", nome) or re.match(r"(\d+)", nome)
-    return CATEGORIE.get(int(m.group(1))) if m else None
+    return int(m.group(1)) if m else None
 
 
 def righe(words, tol=4):
@@ -116,7 +117,7 @@ def leggi(pdf_path: Path):
     sorgente = re.sub(r"^[0-9a-f]{8}-", "", pdf_path.name)
     return {
         "titolo": titolo,
-        "tags": [cat] if cat else [],
+        "categoria_id": cat,
         "porzioni": porzioni,
         "ingredienti": ingredienti,
         "passi": passi,
@@ -132,14 +133,14 @@ def sql_str(s):
 def to_sql(ricette):
     out = ["-- Generato da importa_pdf.py", ""]
     for r in ricette:
-        tags = "ARRAY[" + ",".join(sql_str(t) for t in r["tags"]) + "]::text[]"
+        cat = str(r["categoria_id"]) if r["categoria_id"] else "null"
         passi = "ARRAY[" + ",".join(sql_str(p) for p in r["passi"]) + "]::text[]"
         out.append(
-            "insert into public.recipes (titolo, tags, porzioni, ingredienti, passi, note, file_origine) values ("
-            f"{sql_str(r['titolo'])}, {tags}, {sql_str(r['porzioni'])}, "
+            "insert into public.recipes (titolo, categoria_id, porzioni, ingredienti, passi, note, file_origine) values ("
+            f"{sql_str(r['titolo'])}, {cat}, {sql_str(r['porzioni'])}, "
             f"{sql_str(json.dumps(r['ingredienti'], ensure_ascii=False))}::jsonb, "
             f"{passi}, {sql_str(r['note'])}, {sql_str(r['file_origine'])})\n"
-            "on conflict (file_origine) do update set titolo = excluded.titolo, tags = excluded.tags, "
+            "on conflict (file_origine) do update set titolo = excluded.titolo, categoria_id = excluded.categoria_id, "
             "porzioni = excluded.porzioni, ingredienti = excluded.ingredienti, passi = excluded.passi, "
             "note = excluded.note;"
         )
@@ -159,7 +160,7 @@ def main():
         try:
             r = leggi(f)
             ricette.append(r)
-            print(f"ok  {f.name}: {r['titolo']}  [{', '.join(r['tags']) or 'senza categoria'}]  "
+            print(f"ok  {f.name}: {r['titolo']}  [{CATEGORIE.get(r['categoria_id'], r['categoria_id']) or 'senza categoria'}]  "
                   f"{len(r['ingredienti'])} ingr., {len(r['passi'])} passi")
         except Exception as e:  # noqa
             errori.append(f.name)

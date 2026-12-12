@@ -1,21 +1,11 @@
 import { db, DEMO } from "./data.js";
-import { icon, hydrateIcons } from "./icons.js";
+import { icon, hydrateIcons, ICONE_CATEGORIA } from "./icons.js";
 
 const CFG = window.RICETTARIO_CONFIG || {};
 const NOME_SITO = CFG.titolo || "Ricettario";
 
-// Categorie fisse (dal numero iniziale del nome file PDF). Sono normali tag.
-const CATEGORIE = [
-  { tag: "Torte", icon: "torta" },
-  { tag: "Dolcetti", icon: "pasticcino" },
-  { tag: "Basi", icon: "base" },
-  { tag: "Farce", icon: "farcitura" },
-  { tag: "Toppings", icon: "copertura" },
-];
-const CAT_SET = new Set(CATEGORIE.map((c) => c.tag.toLowerCase()));
-
 const app = document.getElementById("app");
-const stato = { ricette: [], caricato: false, errore: null, utente: null, editor: false };
+const stato = { ricette: [], categorie: [], caricato: false, errore: null, utente: null, editor: false };
 let editorSporco = false;
 let ultimoHash = location.hash;
 let ignoraProssimo = false;
@@ -36,7 +26,10 @@ function trovaRicetta(param) {
   return (m && stato.ricette.find((x) => String(x.numero) === m[1]))
     || stato.ricette.find((x) => String(x.id) === p) || null;
 }
-const iconaRicetta = (r) => (CATEGORIE.find((c) => r.tags.some((t) => norm(t) === norm(c.tag))) || {}).icon || "ciambella";
+// Categorie: una per ricetta (categoria_id). Lista caricata dal database.
+const categoriaDi = (r) => stato.categorie.find((c) => c.id === r.categoria_id) || null;
+const iconaRicetta = (r) => categoriaDi(r)?.icona || "caramella";
+const linkCategoria = (c) => `#/?c=${slug(c.nome)}`;
 
 function toast(msg) {
   const t = document.getElementById("toast");
@@ -56,16 +49,6 @@ function parseHash() {
   return { parti: path.split("/").filter(Boolean), params: new URLSearchParams(qs || "") };
 }
 
-function tuttiTag() {
-  const conta = new Map();
-  for (const r of stato.ricette) for (const t of r.tags) {
-    const k = norm(t);
-    const e = conta.get(k) || { tag: t, n: 0 };
-    e.n++;
-    conta.set(k, e);
-  }
-  return conta;
-}
 
 function formatData(iso) {
   if (!iso) return "";
@@ -144,7 +127,7 @@ async function route() {
 
 async function carica() {
   try {
-    stato.ricette = await db.elenco();
+    [stato.ricette, stato.categorie] = await Promise.all([db.elenco(), db.categorie()]);
     stato.caricato = true;
     stato.errore = null;
   } catch (e) {
@@ -163,31 +146,24 @@ function vistaErrore() {
 // ------------------------------------------------------------ HOME
 function vistaHome(params) {
   document.title = NOME_SITO;
-  const selez = new Set((params.get("t") || "").split(",").filter(Boolean).map(norm));
+  let scelta = stato.categorie.find((c) => slug(c.nome) === params.get("c")) || null;
   let testo = params.get("q") || "";
-  const tags = tuttiTag();
-  const altri = [...tags.entries()].filter(([k]) => !CAT_SET.has(k))
-    .sort((a, b) => a[1].tag.localeCompare(b[1].tag, "it"));
+  const conta = (c) => stato.ricette.filter((r) => r.categoria_id === c.id).length;
 
   app.innerHTML = `
     <section class="home">
       <h1 class="script home-title">ChocoCip</h1>
       <label class="search">
         ${icon("cerca")}
-        <input type="search" id="q" value="${esc(testo)}" placeholder="Cerca per nome, ingrediente o tag" autocomplete="off" enterkeyhint="search">
+        <input type="search" id="q" value="${esc(testo)}" placeholder="Cerca per nome o ingrediente" autocomplete="off" enterkeyhint="search">
       </label>
       <div class="cats" role="group" aria-label="Categorie">
-        <button class="cat" data-tutte aria-pressed="false">${icon("ciambella")}<span>Tutte</span><small>${stato.ricette.length}</small></button>
-        ${CATEGORIE.map((c) => `
-          <button class="cat" data-tag="${esc(c.tag)}" aria-pressed="false">
-            ${icon(c.icon)}<span>${esc(c.tag)}</span><small>${tags.get(norm(c.tag))?.n || 0}</small>
+        <button class="cat" data-cat="" aria-pressed="false">${icon("ciambella")}<span>Tutte</span><small>${stato.ricette.length}</small></button>
+        ${stato.categorie.map((c) => `
+          <button class="cat" data-cat="${c.id}" aria-pressed="false">
+            ${icon(c.icona)}<span>${esc(c.nome)}</span><small>${conta(c)}</small>
           </button>`).join("")}
       </div>
-      ${altri.length ? `
-        <div class="tagcloud" role="group" aria-label="Altri tag">
-          <span class="lbl">Tag</span>
-          ${altri.map(([, v]) => `<button class="chip" data-tag="${esc(v.tag)}" aria-pressed="false">${esc(v.tag)} <small>${v.n}</small></button>`).join("")}
-        </div>` : ""}
       <p class="count" id="count"></p>
       <div class="grid" id="grid"></div>
     </section>`;
@@ -196,7 +172,7 @@ function vistaHome(params) {
 
   const aggiornaUrl = () => {
     const p = new URLSearchParams();
-    if (selez.size) p.set("t", [...selez].map((k) => tags.get(k)?.tag || k).join(","));
+    if (scelta) p.set("c", slug(scelta.nome));
     if (testo) p.set("q", testo);
     const h = "#/" + (p.toString() ? "?" + p : "");
     history.replaceState(null, "", h);
@@ -204,14 +180,13 @@ function vistaHome(params) {
   };
 
   const disegna = () => {
-    app.querySelectorAll("[data-tag]").forEach((b) => b.setAttribute("aria-pressed", selez.has(norm(b.dataset.tag))));
-    app.querySelector("[data-tutte]").setAttribute("aria-pressed", selez.size === 0);
+    app.querySelectorAll("[data-cat]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.cat === String(scelta?.id ?? ""))));
     const q = norm(testo);
     const lista = stato.ricette.filter((r) => {
-      const rt = new Set(r.tags.map(norm));
-      for (const s of selez) if (!rt.has(s)) return false;
+      if (scelta && r.categoria_id !== scelta.id) return false;
       if (!q) return true;
-      const hay = norm([r.titolo, r.tags.join(" "), r.ingredienti.map((i) => i.nome).join(" ")].join(" "));
+      const hay = norm([r.titolo, categoriaDi(r)?.nome, r.ingredienti.map((i) => i.nome).join(" ")].join(" "));
       return q.split(/\s+/).every((w) => hay.includes(w));
     });
     app.querySelector("#count").textContent =
@@ -222,21 +197,16 @@ function vistaHome(params) {
         <span class="mini-body">
           <span class="mini-title">${esc(r.titolo)}</span>
           <span class="mini-meta">${r.porzioni ? esc(r.porzioni) + " · " : ""}${r.ingredienti.length} ingredienti</span>
-          <span class="mini-tags">${r.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span>
+          ${categoriaDi(r) ? `<span class="mini-tags"><span class="tag">${esc(categoriaDi(r).nome)}</span></span>` : ""}
         </span>
       </a>`).join("") : `<p class="empty">Nessuna ricetta trovata.${stato.editor ? ` <a href="#/nuova">Aggiungine una</a>` : ""}</p>`;
   };
 
-  app.querySelectorAll("[data-tag]").forEach((b) => b.addEventListener("click", () => {
-    const k = norm(b.dataset.tag);
-    if (selez.has(k)) selez.delete(k);
-    else {
-      if (CAT_SET.has(k)) for (const c of CAT_SET) selez.delete(c); // una categoria alla volta
-      selez.add(k);
-    }
+  app.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
+    const c = stato.categorie.find((x) => String(x.id) === b.dataset.cat) || null;
+    scelta = c && scelta?.id !== c.id ? c : null;   // un tocco sulla categoria attiva torna a "Tutte"
     aggiornaUrl(); disegna();
   }));
-  app.querySelector("[data-tutte]").addEventListener("click", () => { selez.clear(); aggiornaUrl(); disegna(); });
   qIn.addEventListener("input", () => { testo = qIn.value; aggiornaUrl(); disegna(); });
   qIn.addEventListener("keydown", (e) => { if (e.key === "Enter") qIn.blur(); });
 
@@ -302,8 +272,7 @@ function vistaRicetta(id) {
       </div>
       <span class="deco deco-bl" data-icon="ciambella"></span>
     </article>
-    ${r.tags.length ? `<div class="recipe-tags no-print">${r.tags.map((t) =>
-      `<a class="chip" href="#/?t=${encodeURIComponent(t)}">${esc(t)}</a>`).join("")}</div>` : ""}
+    ${categoriaDi(r) ? `<div class="recipe-tags no-print"><a class="chip" href="${linkCategoria(categoriaDi(r))}">${icon(categoriaDi(r).icona)}${esc(categoriaDi(r).nome)}</a></div>` : ""}
     ${r.modificata_il ? `<p class="meta no-print">Ultima modifica: ${formatData(r.modificata_il)}${r.modificata_da ? " · " + esc(r.modificata_da) : ""}</p>` : ""}`;
   hydrateIcons(app);
 
@@ -412,12 +381,12 @@ function vistaEditor(id) {
   if (id && !orig) return vai("#/");
   document.title = `${orig ? "Modifica" : "Nuova ricetta"} · ${NOME_SITO}`;
 
-  const b = orig ? structuredClone(orig) : { titolo: "", tags: [], porzioni: "", ingredienti: [], passi: [], note: "" };
+  const b = orig ? structuredClone(orig) : { titolo: "", categoria_id: null, porzioni: "", ingredienti: [], passi: [], note: "" };
   if (!b.ingredienti.length) b.ingredienti.push({ nome: "", quantita: "" });
   if (!b.passi.length) b.passi.push("");
   editorSporco = false;
   const sporca = () => { editorSporco = true; };
-  const esistenti = tuttiTag();
+  let iconaNuova = ICONE_CATEGORIA[0];
 
   app.innerHTML = `
     <form class="card editor" id="f" novalidate>
@@ -426,17 +395,20 @@ function vistaEditor(id) {
 
       <div class="ed-blocco">
         <span class="lbl">Categoria</span>
-        <div class="cats small" id="ed-cats">
-          ${CATEGORIE.map((c) => `<button type="button" class="cat" data-cat="${esc(c.tag)}">${icon(c.icon)}<span>${esc(c.tag)}</span></button>`).join("")}
+        <div class="cats small" id="ed-cats" role="radiogroup" aria-label="Categoria"></div>
+        <div class="nuova-cat" id="nuova-cat" hidden>
+          <label class="campo"><span class="lbl">Nome della nuova categoria</span>
+            <input id="nc-nome" maxlength="40" placeholder="es. Biscotti" autocomplete="off" enterkeyhint="done"></label>
+          <span class="lbl">Icona</span>
+          <div class="icon-pick" id="nc-icone" role="radiogroup" aria-label="Icona">
+            ${ICONE_CATEGORIA.map((n) => `<button type="button" data-icona="${n}" aria-label="${n}">${icon(n)}</button>`).join("")}
+          </div>
+          <p class="errore" id="nc-err" hidden></p>
+          <div class="actions">
+            <button type="button" class="btn" id="nc-ok">Aggiungi categoria</button>
+            <button type="button" class="btn ghost" id="nc-annulla">Annulla</button>
+          </div>
         </div>
-        <span class="lbl">Altri tag</span>
-        <div class="tag-input" id="tag-box">
-          <span id="tag-chips"></span>
-          <input id="tag-in" list="tag-list" placeholder="aggiungi tag…" enterkeyhint="done" autocomplete="off">
-        </div>
-        <datalist id="tag-list">
-          ${[...esistenti.values()].filter((v) => !CAT_SET.has(norm(v.tag))).map((v) => `<option value="${esc(v.tag)}">`).join("")}
-        </datalist>
       </div>
 
       <h2 class="sez">${icon("cioccolato", "sez-ic")}<span>Ingredienti</span>${icon("cioccolato", "sez-ic")}</h2>
@@ -469,42 +441,45 @@ function vistaEditor(id) {
   const f = app.querySelector("#f");
   const autoAltezza = (ta) => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
 
-  // --- tag
-  const tagChips = app.querySelector("#tag-chips");
-  const tagIn = app.querySelector("#tag-in");
-  const haTag = (t) => b.tags.some((x) => norm(x) === norm(t));
-  const disegnaTag = () => {
-    app.querySelectorAll("[data-cat]").forEach((el) => el.setAttribute("aria-pressed", haTag(el.dataset.cat)));
-    tagChips.innerHTML = b.tags.filter((t) => !CAT_SET.has(norm(t))).map((t) =>
-      `<span class="chip on">${esc(t)}<button type="button" data-rm="${esc(t)}" aria-label="Rimuovi ${esc(t)}">${icon("x")}</button></span>`).join("");
-    tagChips.querySelectorAll("[data-rm]").forEach((x) => x.onclick = () => {
-      b.tags = b.tags.filter((t) => norm(t) !== norm(x.dataset.rm)); sporca(); disegnaTag();
+  // --- categoria (una per ricetta) + nuova categoria
+  const boxCat = app.querySelector("#ed-cats");
+  const pannello = app.querySelector("#nuova-cat");
+  const ncNome = app.querySelector("#nc-nome");
+  const ncErr = app.querySelector("#nc-err");
+  const disegnaCat = () => {
+    boxCat.innerHTML = stato.categorie.map((c) => `
+      <button type="button" class="cat" role="radio" data-id="${c.id}" aria-checked="${b.categoria_id === c.id}" aria-pressed="${b.categoria_id === c.id}">
+        ${icon(c.icona)}<span>${esc(c.nome)}</span></button>`).join("") +
+      `<button type="button" class="cat nuova" id="nc-apri" ${pannello.hidden ? "" : "hidden"}>+ Nuova categoria</button>`;
+    boxCat.querySelectorAll("[data-id]").forEach((el) => el.onclick = () => {
+      const id = Number(el.dataset.id);
+      b.categoria_id = b.categoria_id === id ? null : id; sporca(); disegnaCat();
     });
+    const apri = boxCat.querySelector("#nc-apri");
+    if (apri) apri.onclick = () => { pannello.hidden = false; disegnaCat(); disegnaIcone(); ncNome.focus(); };
   };
-  const aggiungiTag = (raw) => {
-    for (let t of raw.split(",")) {
-      t = t.replace(/\s+/g, " ").trim();
-      if (!t || haTag(t)) continue;
-      t = esistenti.get(norm(t))?.tag || CATEGORIE.find((c) => norm(c.tag) === norm(t))?.tag || t;
-      b.tags.push(t); sporca();
-    }
-    disegnaTag();
+  const disegnaIcone = () => app.querySelectorAll("#nc-icone [data-icona]").forEach((el) => {
+    el.setAttribute("aria-pressed", String(el.dataset.icona === iconaNuova));
+    el.onclick = () => { iconaNuova = el.dataset.icona; disegnaIcone(); };
+  });
+  const chiudiPannello = () => { pannello.hidden = true; ncNome.value = ""; ncErr.hidden = true; iconaNuova = ICONE_CATEGORIA[0]; disegnaCat(); };
+  app.querySelector("#nc-annulla").onclick = chiudiPannello;
+  const aggiungiCat = async () => {
+    const nome = ncNome.value.replace(/\s+/g, " ").trim();
+    if (!nome) { ncErr.textContent = "Scrivi il nome della categoria."; ncErr.hidden = false; ncNome.focus(); return; }
+    const btn = app.querySelector("#nc-ok");
+    btn.disabled = true; ncErr.hidden = true;
+    try {
+      const c = await db.aggiungiCategoria({ nome: nome[0].toUpperCase() + nome.slice(1), icona: iconaNuova });
+      stato.categorie.push(c);
+      b.categoria_id = c.id; sporca();
+      toast(`Categoria «${c.nome}» aggiunta.`);
+      chiudiPannello();
+    } catch (ex) { ncErr.textContent = ex.message; ncErr.hidden = false; }
+    btn.disabled = false;
   };
-  app.querySelectorAll("[data-cat]").forEach((el) => el.onclick = () => {
-    const t = el.dataset.cat;
-    if (haTag(t)) b.tags = b.tags.filter((x) => norm(x) !== norm(t)); else b.tags.unshift(t);
-    sporca(); disegnaTag();
-  });
-  tagIn.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === ",") { e.preventDefault(); aggiungiTag(tagIn.value); tagIn.value = ""; }
-    else if (e.key === "Backspace" && !tagIn.value) {
-      const altri = b.tags.filter((t) => !CAT_SET.has(norm(t)));
-      if (altri.length) { b.tags = b.tags.filter((t) => t !== altri[altri.length - 1]); sporca(); disegnaTag(); }
-    }
-  });
-  tagIn.addEventListener("change", () => { if (tagIn.value.trim()) { aggiungiTag(tagIn.value); tagIn.value = ""; } });
-  tagIn.addEventListener("blur", () => { if (tagIn.value.trim()) { aggiungiTag(tagIn.value); tagIn.value = ""; } });
-  app.querySelector("#tag-box").onclick = (e) => { if (e.target.id === "tag-box") tagIn.focus(); };
+  app.querySelector("#nc-ok").onclick = aggiungiCat;
+  ncNome.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); aggiungiCat(); } });
 
   // --- righe ingredienti
   const boxI = app.querySelector("#ed-ingr");
@@ -578,17 +553,16 @@ function vistaEditor(id) {
   const note = f.querySelector("#note");
   note.oninput = () => { b.note = note.value; sporca(); autoAltezza(note); };
 
-  disegnaTag(); disegnaIngr(); disegnaPassi(); autoAltezza(note);
+  disegnaCat(); disegnaIngr(); disegnaPassi(); autoAltezza(note);
 
   // --- salva
   f.onsubmit = async (e) => {
     e.preventDefault();
-    if (tagIn.value.trim()) { aggiungiTag(tagIn.value); tagIn.value = ""; }
     const err = app.querySelector("#err");
     const dati = {
       id: orig?.id,
       titolo: b.titolo.trim(),
-      tags: b.tags,
+      categoria_id: b.categoria_id,
       porzioni: b.porzioni.trim(),
       ingredienti: b.ingredienti.map((i) => ({ nome: i.nome.trim(), quantita: i.quantita.trim() })).filter((i) => i.nome || i.quantita),
       passi: b.passi.map((p) => p.trim()).filter(Boolean),
