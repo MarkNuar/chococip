@@ -1,0 +1,43 @@
+// Piccole icone disegnate a linea (stile "doodle" come nei PDF).
+const A = 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+const svg = (body) => `<svg viewBox="0 0 24 24" aria-hidden="true" ${A}>${body}</svg>`;
+
+export const ICONS = {
+  torta: svg(`<path d="M4 20V12.5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1V20"/><path d="M3 20h18"/>
+    <path d="M4 14.5q2 2 4 0q2 2 4 0q2 2 4 0q2 2 4 0"/><path d="M12 11.5V8"/><path d="M12 6.8c-.9-.7-.7-1.8 0-2.8.7 1 .9 2.1 0 2.8z"/>`),
+  pasticcino: svg(`<path d="M6.5 12.5h11l-1.8 7.5H8.3z"/><path d="M5 12.5a7 5.5 0 0 1 14 0"/>
+    <circle cx="12" cy="5.2" r="1.3"/><path d="M10 13.5l.6 6M14 13.5l-.6 6"/>`),
+  base: svg(`<ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v4a8 3 0 0 0 16 0v-4"/>
+    <path d="M7 12.6v3M12 13v3.4M17 12.6v3"/>`),
+  farcitura: svg(`<path d="M4 4.5l12.5 3.5-4.2 8.2z"/><path d="M14.5 12.3l3.7 3.7"/><path d="M18.2 16l1.6 1.6"/>
+    <path d="M17 20.2q1.5-1.4 3 0"/>`),
+  copertura: svg(`<rect x="4" y="5" width="16" height="14" rx="1.2"/>
+    <path d="M4 5h16v4c0 1.6-2.2 1.6-2.2 0v-.5c0 3.6-3.2 3.6-3.2 0V9c0 2-2.6 2-2.6 0v-.8c0 3.2-3 3.2-3 0V9c0 1.6-2.5 1.6-2.5 0z"/>`),
+  ciambella: svg(`<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.8"/>
+    <path d="M8 7.6l.8.6M15.4 7.4l-.4.9M17.2 12.8l-.9.2M8.6 16.4l.8-.4M13.6 16.8l.3-.9M6.6 11.8l.9.4"/>`),
+  cioccolato: svg(`<path d="M5.5 3.5h8.2a2.8 2.8 0 0 0 4.8 3.2v13.8h-13z"/><path d="M12 3.5v17M5.5 9h13M5.5 14.7h13"/>`),
+  posate: svg(`<path d="M4.5 19.5l8.2-8.2"/><ellipse cx="15.6" cy="8.4" rx="2.4" ry="3.8" transform="rotate(45 15.6 8.4)"/>
+    <path d="M19.5 19.5l-7.6-7.6"/><ellipse cx="8.6" cy="8.6" rx="2.4" ry="4.6" transform="rotate(-45 8.6 8.6)"/>
+    <path d="M9.5 9.5L5.3 5.3"/>`),
+  biscotto: svg(`<circle cx="12" cy="12" r="8"/><circle cx="9" cy="9.5" r=".9"/><circle cx="14.5" cy="9" r=".9"/>
+    <circle cx="13" cy="14.5" r=".9"/><circle cx="8.8" cy="14" r=".9"/><circle cx="16" cy="13" r=".9"/>`),
+  cerca: svg(`<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>`),
+  matita: svg(`<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M14 7l3 3"/>`),
+  stampa: svg(`<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/>`),
+  indietro: svg(`<path d="M14.5 5.5L8 12l6.5 6.5"/>`),
+  su: svg(`<path d="M6 14l6-6 6 6"/>`),
+  giu: svg(`<path d="M6 10l6 6 6-6"/>`),
+  x: svg(`<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>`),
+  utente: svg(`<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>`),
+  esci: svg(`<path d="M10 5H5.5v14H10"/><path d="M14 8l4 4-4 4M18 12H9"/>`),
+};
+
+export function icon(name, cls = "ic") {
+  return `<span class="${cls}">${ICONS[name] || ""}</span>`;
+}
+
+export function hydrateIcons(root = document) {
+  root.querySelectorAll("[data-icon]").forEach((el) => {
+    if (!el.innerHTML.trim()) el.innerHTML = ICONS[el.dataset.icon] || "";
+  });
+}

@@ -1,0 +1,803 @@
+[
+  {
+    "titolo": "Ciambellone soffice al Limone",
+    "tags": [
+      "Torte"
+    ],
+    "porzioni": "stampo da 24 cm",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "300 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "180 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "4"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "130 ml"
+      },
+      {
+        "nome": "Lievito",
+        "quantita": "7 g"
+      },
+      {
+        "nome": "Amido di mais",
+        "quantita": "50 g"
+      },
+      {
+        "nome": "Olio di semi",
+        "quantita": "150 ml"
+      },
+      {
+        "nome": "Limoni",
+        "quantita": "2 (succo + scorza)"
+      }
+    ],
+    "passi": [
+      "Montare le uova con lo zucchero e la scorza di limone",
+      "Unire il latte a filo, la farina e l’amido di mais",
+      "Aggiungere il succo di limone e l’olio a filo",
+      "Unire il lievito",
+      "Infornare a 180° per 50 minuti"
+    ],
+    "note": "Continuare a mescolare per tutto il procedimento",
+    "file_origine": "1 Ciambellone soffice al Limone.pdf"
+  },
+  {
+    "titolo": "Crostata cremosa al Cioccolato",
+    "tags": [
+      "Torte"
+    ],
+    "porzioni": "8 persone",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "265 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "200 g"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "130 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "3"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "250 ml"
+      },
+      {
+        "nome": "Panna fresca",
+        "quantita": "130 ml"
+      },
+      {
+        "nome": "Fecola di patate",
+        "quantita": "5 g"
+      },
+      {
+        "nome": "Vanillina",
+        "quantita": "1 bustina"
+      },
+      {
+        "nome": "Cacao",
+        "quantita": "25 g"
+      },
+      {
+        "nome": "Cioccolato",
+        "quantita": "200 g"
+      }
+    ],
+    "passi": [
+      "Far ammorbidire il burro e aggiungervi 150 g di zucchero",
+      "Amalgamare 1 uovo, 250 g di farina, il cacao e la vanillina",
+      "Impastare e mettere in frigo per 30 minuti",
+      "In una ciotola montare 2 tuorli con 50 g di zucchero",
+      "Aggiungere 15 g di farina, la fecola di patate e versare il latte a filo",
+      "Far addensare la crema sul fuoco, coprire con la pellicola e lasciar raffreddare",
+      "Scaldare la panna e unirvi il cioccolato per farlo sciogliere, poi unire il tutto alla crema del punto 6",
+      "Stendere la frolla del punto 3 nello stampo e versare la crema del punto 7 all’interno",
+      "Decorare con strisce di frolla e infornare a 180° per 40 minuti"
+    ],
+    "note": "Al punto 6 disporre la pellicola in modo che sia a contatto con la crema\nAl punto 8 tenere da parte la frolla necessaria per la decorazione",
+    "file_origine": "1 Crostata cremosa al Cioccolato.pdf"
+  },
+  {
+    "titolo": "Tiramistelle",
+    "tags": [
+      "Torte"
+    ],
+    "porzioni": "8 persone",
+    "ingredienti": [
+      {
+        "nome": "Zucchero",
+        "quantita": "120 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "4"
+      },
+      {
+        "nome": "Panna fresca",
+        "quantita": "200 ml"
+      },
+      {
+        "nome": "Mascarpone",
+        "quantita": "500 g"
+      },
+      {
+        "nome": "Caffè",
+        "quantita": "4 tazzine"
+      },
+      {
+        "nome": "Pan di stelle",
+        "quantita": "400 g"
+      },
+      {
+        "nome": "Cacao",
+        "quantita": "qb"
+      },
+      {
+        "nome": "Nutella",
+        "quantita": "qb"
+      }
+    ],
+    "passi": [
+      "Montare la panna e, separatamente, montare gli albumi a neve",
+      "In un’altra ciotola montare i tuorli con lo zucchero e aggiungere il mascarpone",
+      "Unire gli albumi a neve e la panna montata al composto del punto 2",
+      "Amalgamare 100 g di pan di stelle sbriciolati",
+      "Per l’assemblaggio, inzuppare i pan di stelle interi nel caffè e disporli sul fondo",
+      "Coprire con uno strato di nutella e uno strato della crema ottenuta al punto 4",
+      "Ripetere fino al livello desiderato e mettere in frigo per almeno 3 ore",
+      "Decorare con il cacao o con i restanti pan di stelle"
+    ],
+    "note": "Al punto 3, unire in modo delicato, per non smontare panna e albumi\nAi punti 4 e 5 lasciare qualche biscotto per la decorazione finale",
+    "file_origine": "1 Tiramistelle.pdf"
+  },
+  {
+    "titolo": "Torta Mocaccina",
+    "tags": [
+      "Torte"
+    ],
+    "porzioni": "8 persone o 12 monoporzioni",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "300 g + 2 cucchiai"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "130 g + 4 cucchiai"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "150 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "3"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "300 ml"
+      },
+      {
+        "nome": "Panna",
+        "quantita": "400 ml"
+      },
+      {
+        "nome": "Caffè",
+        "quantita": "100 ml"
+      },
+      {
+        "nome": "Cacao",
+        "quantita": "20 g"
+      },
+      {
+        "nome": "Cioccolato",
+        "quantita": "200 g"
+      },
+      {
+        "nome": "Cioccolato bianco",
+        "quantita": "200 g"
+      }
+    ],
+    "passi": [
+      "Far ammorbidire il burro e amalgamarlo a 130 g di zucchero",
+      "Aggiungere 1 uovo, 300 g di farina e il cacao",
+      "Impastare e mettere in frigo per 30 minuti",
+      "In una ciotola, unire 2 tuorli, 4 cucchiai di zucchero, 2 cucchiai di farina e il latte a filo",
+      "Far addensare sul fuoco e aggiungere il caffè",
+      "Separatamente, far bollire la panna e aggiungere il cioccolato per farlo sciogliere",
+      "Unire il composto alla crema del punto 5",
+      "Stendere la frolla del punto 3 nello stampo e riempire con la crema del punto 7",
+      "Infornare a 180° per 25 minuti",
+      "Ripetere il punto 6 per sciogliere il cioccolato bianco",
+      "Versarlo post cottura fino a riempimento e decorare con un disegno a ragnatela"
+    ],
+    "note": "Al punto 7 tenere da parte un po’ di crema per la decorazione\nAl punto 8 lasciare lo spazio necessario per versare il composto del punto 10 a fine cottura",
+    "file_origine": "1 Torta Mocaccina.pdf"
+  },
+  {
+    "titolo": "Tris ai Tre Cioccolati",
+    "tags": [
+      "Torte"
+    ],
+    "porzioni": "8 persone o ? monoporzioni",
+    "ingredienti": [
+      {
+        "nome": "Cioccolato fondente",
+        "quantita": "125 g"
+      },
+      {
+        "nome": "Cioccolato al latte",
+        "quantita": "125 g"
+      },
+      {
+        "nome": "Cioccolato bianco",
+        "quantita": "125 g"
+      },
+      {
+        "nome": "Tuorli",
+        "quantita": "4 (75 g)"
+      },
+      {
+        "nome": "Panna fresca",
+        "quantita": "375 g"
+      },
+      {
+        "nome": "Gelatina",
+        "quantita": "4,5 g"
+      },
+      {
+        "nome": "Biscotti",
+        "quantita": "?"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "? (3/4 dei biscotti)"
+      }
+    ],
+    "passi": [
+      "Sbriciolare i biscotti, amalgamarli con il burro fuso per creare la base e mettere in frigo",
+      "Reidratare 1,5 g di gelatina in acqua fredda",
+      "Montare tutti i tuorli e, separatamente, montare 125 g di panna senza esagerare",
+      "Strizzare la gelatina del punto 2, unire un goccio di panna e fondere in microonde per 30 secondi",
+      "Sciogliere il cioccolato fondente a bagnomaria, tra 45 e 55 gradi",
+      "Amalgamarlo con la gelatina fusa, 1/3 dei tuorli e metà della panna montata",
+      "Aggiungere l’altra metà della panna montata e versare il composto sopra la base del punto 1",
+      "Mettere in freezer per almeno 2 ore",
+      "Ripetere il procedimento con il cioccolato al latte e poi con il cioccolato bianco"
+    ],
+    "note": "Per le monoporzioni partire dal punto 2 con il cioccolato bianco e proseguire fino al fondente.\nConcludere con la base di biscotti del punto 1, da inserire prima di mettere in freezer la mousse fondente",
+    "file_origine": "1 Tris ai Tre Cioccolati.pdf"
+  },
+  {
+    "titolo": "Biscotti al Burro",
+    "tags": [
+      "Piccola pasticceria"
+    ],
+    "porzioni": "30 biscotti",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "250 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "125 g"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "125 g"
+      },
+      {
+        "nome": "Tuorli",
+        "quantita": "2"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "qb"
+      },
+      {
+        "nome": "Succo o aroma di limone",
+        "quantita": "4 ml"
+      },
+      {
+        "nome": "Per la versione cookies:",
+        "quantita": ""
+      },
+      {
+        "nome": "Cioccolato al latte",
+        "quantita": "100 g"
+      }
+    ],
+    "passi": [
+      "Far ammorbidire il burro fuori dal frigo",
+      "(per la versione cookies) Spezzettare il cioccolato",
+      "Distribuire la farina a fontana",
+      "Aggiungere lo zucchero, il burro a cubetti, i tuorli e il succo di limone",
+      "(per la versione cookies) Amalgamare il cioccolato al composto del punto 4",
+      "Impastare e lasciar riposare in frigo per 30 minuti",
+      "Stendere e infornare a 180º per 15 minuti"
+    ],
+    "note": "Al punto 4, aggiungere un goccio di latte se l’impasto risulta secco",
+    "file_origine": "2 Biscotti al Burro.pdf"
+  },
+  {
+    "titolo": "Biscotti di Pan di Zenzero",
+    "tags": [
+      "Piccola pasticceria"
+    ],
+    "porzioni": "30 biscotti",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "350 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "160 g"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "110 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "1"
+      },
+      {
+        "nome": "Miele",
+        "quantita": "50 g"
+      },
+      {
+        "nome": "Bicarbonato",
+        "quantita": "1 cucchiaino"
+      },
+      {
+        "nome": "Zenzero in polvere",
+        "quantita": "5 g"
+      },
+      {
+        "nome": "Cannella in polvere",
+        "quantita": "5 g"
+      },
+      {
+        "nome": "Noce moscata",
+        "quantita": "1 cucchiaino"
+      }
+    ],
+    "passi": [
+      "Unire la farina, lo zenzero, la cannella, la noce moscata e il bicarbonato",
+      "Aggiungere lo zucchero, un pizzico di sale e il miele",
+      "Amalgamare i cubetti di burro freddo dal frigo, senza scaldare l’impasto",
+      "Trasferire il composto sul piano di lavoro e formare una fontana",
+      "Versare l’uovo al centro e impastare velocemente",
+      "Formare un panetto piatto e metterlo in frigo per 30 minuti",
+      "Stendere l’impasto e infornare a 170º per 15 minuti"
+    ],
+    "note": "Concluso il punto 3 il composto deve avere una consistenza sabbiosa",
+    "file_origine": "2 Biscotti di Pan di Zenzero.pdf"
+  },
+  {
+    "titolo": "Cinnamon Rolls",
+    "tags": [
+      "Piccola pasticceria"
+    ],
+    "porzioni": "18 rolls",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "560 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "50 g bianco + 175 g di canna"
+      },
+      {
+        "nome": "Zucchero a velo",
+        "quantita": "125 g"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "245 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "1"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "240 ml"
+      },
+      {
+        "nome": "Philadelphia",
+        "quantita": "120 g"
+      },
+      {
+        "nome": "Lievito di birra",
+        "quantita": "7 g"
+      },
+      {
+        "nome": "Cannella",
+        "quantita": "qb"
+      },
+      {
+        "nome": "Sciroppo al caramello",
+        "quantita": "qb"
+      },
+      {
+        "nome": "Cioccolato",
+        "quantita": "200 g"
+      }
+    ],
+    "passi": [
+      "Spezzettare il cioccolato e lasciar ammorbidire il burro fuori dal frigo per tutta la preparazione",
+      "In una ciotolina unire il latte, lo zucchero bianco, il lievito, e lasciar riposare per 10 minuti",
+      "Separatamente, amalgamare la farina, 20 g di zucchero di canna e cannella a piacimento",
+      "Aggiungere il composto del punto 2, quindi unire 115 g di burro fuso, uova e sciroppo al caramello qb",
+      "Oliare una ciotola e lasciar lievitare l’impasto per 2 ore, coperto e all’interno del forno",
+      "Per il ripieno amalgamare 100 g di burro, 155 g di zucchero di canna e cannella qb",
+      "Stendere l’impasto del punto 5 con le mani e ricoprirlo con il ripieno del punto 6",
+      "Tagliare a strisce di 2 cm circa, aggiungere il cioccolato a pezzi e arrotolare per formare delle girelle",
+      "Disporle nella teglia ben distanziate e far lievitare per un’ora, poi infornare a 180° per 25 minuti",
+      "Per il topping unire il philadelphia, 30 g di burro, lo zucchero a velo e lo sciroppo al caramello",
+      "Aggiungere un goccio di latte se necassario e versare il topping sui rolls ancora caldi"
+    ],
+    "note": "Ai punti 6 e 10 il burro dev’essere molto morbido ma non fuso\nMeglio se lo Zucchero di canna è grezzo",
+    "file_origine": "2 Cinnamon Rolls.pdf"
+  },
+  {
+    "titolo": "Cupcakes",
+    "tags": [
+      "Piccola pasticceria"
+    ],
+    "porzioni": "12 cupcakes",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "120 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "120 g"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "120 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "2"
+      },
+      {
+        "nome": "Lievito",
+        "quantita": "3,5 g"
+      },
+      {
+        "nome": "Pirottini",
+        "quantita": ""
+      },
+      {
+        "nome": "Per la variante con il cuore morbido:",
+        "quantita": ""
+      },
+      {
+        "nome": "Nutella",
+        "quantita": "qb"
+      }
+    ],
+    "passi": [
+      "(per la versione con il cuore morbido) creare delle sfere di nutella e lasciarle congelare in freezer",
+      "Sciogliere il burro e amalgamarlo con lo zucchero",
+      "Aggiungere un uovo per volta",
+      "Unire la farina e il lievito",
+      "Mettere i pirottini nello stampo e versare in ognuno due cucchiai d’impasto",
+      "(per la versione con il cuore morbido) inserire le sfere del punto 1 al centro dei cupcakes",
+      "Infornare a 180° per 15 minuti"
+    ],
+    "note": "Appena sfornati sono molto morbidi",
+    "file_origine": "2 Cupcakes.pdf"
+  },
+  {
+    "titolo": "Pancakes",
+    "tags": [
+      "Piccola pasticceria"
+    ],
+    "porzioni": "15 pancakes",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "100 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "40 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "1"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "100 g"
+      },
+      {
+        "nome": "Lievito",
+        "quantita": "3,5 g"
+      },
+      {
+        "nome": "Olio",
+        "quantita": "qb"
+      },
+      {
+        "nome": "Farcitura a scelta",
+        "quantita": ""
+      }
+    ],
+    "passi": [
+      "Unire le uova, lo zucchero, la farina e il latte",
+      "Aggiungere il lievito e un filo d’olio e amalgamare fino a eliminare eventuali grumi",
+      "Scaldare la padella per qualche minuto, tenendo la fiamma al minimo",
+      "Versare due cucchiai d’impasto per ogni pancake",
+      "Girarli quando le bollicine ne ricoprono tutta la superficie e cuocere per altrettanto tempo",
+      "Farcire a piacimento"
+    ],
+    "note": "Al punto 2, il lievito può essere sostituito con 1 cucchiaino di bicarbonate + 1 di aceto",
+    "file_origine": "2 Pancakes.pdf"
+  },
+  {
+    "titolo": "Waffles",
+    "tags": [
+      "Piccola pasticceria"
+    ],
+    "porzioni": "?",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "180 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "80 g"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "60 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "2"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "185 ml"
+      },
+      {
+        "nome": "Lievito",
+        "quantita": "1 cucchiaino"
+      }
+    ],
+    "passi": [
+      "Montare gli albumi a neve e metterli in frigo",
+      "Sciogliere il burro e amalgamarlo con lo zucchero e i tuorli",
+      "Aggiungere la farina setacciata, il lievito e il latte",
+      "Incorporare delicatamente al composto gli albumi del punto 1",
+      "Riscaldare la piastra e cuocere ogni waffles per 3 minuti circa"
+    ],
+    "note": "",
+    "file_origine": "2 Waffles.pdf"
+  },
+  {
+    "titolo": "Pan di Spagna al Cioccolato",
+    "tags": [
+      "Basi"
+    ],
+    "porzioni": "3 strati da 21 cm",
+    "ingredienti": [
+      {
+        "nome": "Farina",
+        "quantita": "200 g"
+      },
+      {
+        "nome": "Zucchero",
+        "quantita": "180 g"
+      },
+      {
+        "nome": "Burro",
+        "quantita": "200 g"
+      },
+      {
+        "nome": "Uova",
+        "quantita": "5"
+      },
+      {
+        "nome": "Latte",
+        "quantita": "50 ml"
+      },
+      {
+        "nome": "Lievito",
+        "quantita": "3,5 g"
+      },
+      {
+        "nome": "Cacao",
+        "quantita": "50 g"
+      },
+      {
+        "nome": "Cioccolato",
+        "quantita": "100 g"
+      }
+    ],
+    "passi": [
+      "Lasciar ammorbidire il burro fuori dal frigo",
+      "Sciogliere il cioccolato a bagnomaria tra 45 e 55 gradi, e lasciarlo raffreddare",
+      "In una ciotola amalgamare il burro ammorbidito con lo zucchero",
+      "Aggiungere un uovo alla volta e unire il cioccolato fuso al punto 2",
+      "In un’altra ciotola unire la farina, il cacao e il lievito",
+      "Amalgamare il tutto al composto del punto 4 e aggiungere il latte",
+      "Infornare a 180° per 1 ora"
+    ],
+    "note": "",
+    "file_origine": "3 Pan di Spagna al Cioccolato.pdf"
+  },
+  {
+    "titolo": "Crema Nutella e Mascarpone",
+    "tags": [
+      "Farciture"
+    ],
+    "porzioni": "2 strati da 21 cm",
+    "ingredienti": [
+      {
+        "nome": "Nutella",
+        "quantita": "200 g"
+      },
+      {
+        "nome": "Mascarpone",
+        "quantita": "250 g"
+      },
+      {
+        "nome": "Panna fresca",
+        "quantita": "150 g"
+      },
+      {
+        "nome": "Zucchero a velo",
+        "quantita": "60 g"
+      }
+    ],
+    "passi": [
+      "Montare la panna",
+      "In un’altra ciotola montare il mascarpone",
+      "Unire lo zucchero a velo e la nutella e amalgamare il tutto",
+      "Incorporare la panna montata al punto 1 con movimenti dal basso verso l’alto"
+    ],
+    "note": "",
+    "file_origine": "4 Crema Nutella e Mascarpone.pdf"
+  },
+  {
+    "titolo": "Frosting al Mascarpone",
+    "tags": [
+      "Coperture"
+    ],
+    "porzioni": "12 cupcakes ?",
+    "ingredienti": [
+      {
+        "nome": "Mascarpone",
+        "quantita": "500 g"
+      },
+      {
+        "nome": "Panna fresca",
+        "quantita": "250 g"
+      },
+      {
+        "nome": "Zucchero a velo",
+        "quantita": "100 g"
+      },
+      {
+        "nome": "Vanillina",
+        "quantita": "1 bustina"
+      },
+      {
+        "nome": "Coloranti",
+        "quantita": ""
+      }
+    ],
+    "passi": [
+      "Mettere una ciotola in freezer per 10 minuti",
+      "In un’altra ciotola unire il mascarpone, lo zucchero a velo e la vanillina",
+      "Usare la ciotola del punto 1 per montare la panna",
+      "Amalgamarla al composto del punto 2 con movimenti dal basso verso l’alto",
+      "Aggiungere i coloranti se necessario"
+    ],
+    "note": "",
+    "file_origine": "5 Frosting al Mascarpone.pdf"
+  },
+  {
+    "titolo": "Ghiaccia Reale",
+    "tags": [
+      "Coperture"
+    ],
+    "porzioni": "80 biscotti",
+    "ingredienti": [
+      {
+        "nome": "Zucchero a velo",
+        "quantita": "150 g"
+      },
+      {
+        "nome": "Albumi",
+        "quantita": "1 (30 g)"
+      },
+      {
+        "nome": "Succo di limone",
+        "quantita": "1 cucchiaino"
+      },
+      {
+        "nome": "Coloranti",
+        "quantita": ""
+      }
+    ],
+    "passi": [
+      "Montare l’albume con il succo di limone",
+      "Unire lo zucchero a velo",
+      "Aggiungere i coloranti se necassario"
+    ],
+    "note": "Aggiungere ulteriore zucchero a velo fino a raggiungere la consistenza desiderata",
+    "file_origine": "5 Ghiaccia Reale.pdf"
+  },
+  {
+    "titolo": "Glassa a Specchio",
+    "tags": [
+      "Coperture"
+    ],
+    "porzioni": "8 persone",
+    "ingredienti": [
+      {
+        "nome": "Zucchero",
+        "quantita": "300 g"
+      },
+      {
+        "nome": "Glucosio",
+        "quantita": "300 g"
+      },
+      {
+        "nome": "Gelatina",
+        "quantita": "20 g"
+      },
+      {
+        "nome": "Latte condensato",
+        "quantita": "200 g"
+      },
+      {
+        "nome": "Cioccolato bianco",
+        "quantita": "330 g"
+      },
+      {
+        "nome": "Acqua",
+        "quantita": "270 g"
+      },
+      {
+        "nome": "Coloranti",
+        "quantita": ""
+      }
+    ],
+    "passi": [
+      "In un pentolino unire 150 g d’acqua, il glucosio e lo zucchero, e portare a ebollizione",
+      "Separatamente, sciogliere la gelatina in 120 g d’acqua",
+      "Aggiungerla al composto del punto 1 ancora caldo",
+      "Amalgamare al tutto il latte condensato e il cioccolato bianco",
+      "Aggiungere i coloranti se necessario"
+    ],
+    "note": "",
+    "file_origine": "5 Glassa a Specchio.pdf"
+  }
+]
