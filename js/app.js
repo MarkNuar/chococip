@@ -283,9 +283,9 @@ function vistaRicetta(id) {
         <span class="lbl">Porzioni</span>
         ${P ? `
           <span class="scaler">
-            <button type="button" class="sc-btn no-print" data-d="-1" aria-label="Diminuisci">−</button>
-            <span class="sc-val">${esc(P.prima)}<input id="porz" type="number" inputmode="decimal" min="0" step="${P.passo}" value="${P.n}" aria-label="Porzioni"><span id="porz-dopo">${esc(P.dopo)}</span></span>
-            <button type="button" class="sc-btn no-print" data-d="1" aria-label="Aumenta">+</button>
+            <button type="button" class="sc-btn no-print" data-d="-1" aria-label="Diminuisci">${icon("meno")}</button>
+            <span class="sc-val">${esc(P.prima)}<input id="porz" type="number" inputmode="decimal" min="1" step="${P.passo}" value="${P.n}" aria-label="Porzioni"><span id="porz-dopo">${esc(P.dopo)}</span></span>
+            <button type="button" class="sc-btn no-print" data-d="1" aria-label="Aumenta">${icon("piu")}</button>
             <button type="button" class="sc-reset no-print" id="reset" hidden>ripristina</button>
           </span>` : `<span class="riga">${esc(r.porzioni) || "&nbsp;"}</span>`}
       </div>
@@ -321,13 +321,18 @@ function vistaRicetta(id) {
     const inp = app.querySelector("#porz");
     const reset = app.querySelector("#reset");
     const hint = app.querySelector("#sc-hint");
+    const MIN = 1;
+    const meno = app.querySelector('.sc-btn[data-d="-1"]');
     const applica = () => {
       const v = parseFloat(String(inp.value).replace(",", "."));
       if (!(v > 0)) return;
       const f = P.cm ? (v / P.n) ** 2 : v / P.n;
       disegnaIngr(f);
-      app.querySelector("#porz-dopo").textContent = P.cm ? P.dopo : scalaQuantita(P.dopo, f);
+      // scala gli altri numeri ("o 12 monoporzioni") ma non le misure dello stampo ("da 21 cm")
+      app.querySelector("#porz-dopo").textContent = P.cm ? P.dopo
+        : P.dopo.replace(/\d+(?:[.,]\d+)?(?!\s*cm\b)(?![\d.,])/gi, (x) => fmt(parseFloat(x.replace(",", ".")) * f));
       reset.hidden = f === 1;
+      meno.disabled = v <= MIN;  // minimo: 1
       hint.hidden = f === 1;
       hint.textContent = P.cm
         ? `Dosi ricalcolate per uno stampo da ${fmt(v)} cm (in base alla superficie, ×${fmt(f)}). Tempi di cottura da verificare.`
@@ -336,7 +341,7 @@ function vistaRicetta(id) {
     };
     app.querySelectorAll(".sc-btn").forEach((b) => b.onclick = () => {
       const v = parseFloat(inp.value) || P.n;
-      inp.value = Math.max(P.passo, v + Number(b.dataset.d) * P.passo);
+      inp.value = Math.max(MIN, v + Number(b.dataset.d) * P.passo);
       applica();
     });
     inp.addEventListener("input", applica);

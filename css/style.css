@@ -321,3 +321,8 @@ textarea.riga-in { resize: none; overflow: hidden; line-height: 1.45; display: b
   #condividi span:not(.ic), #stampa span:not(.ic) { display: none; }
   #condividi, #stampa { padding: 6px 14px; }
 }
+
+/* pulsanti +/− delle porzioni: icona centrata, "−" disattivato al minimo */
+.sc-btn .ic { width: 18px; height: 18px; }
+.sc-btn .ic svg { stroke-width: 2.2; }
+.sc-btn:disabled { opacity: .35; cursor: default; }

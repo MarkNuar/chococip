@@ -26,6 +26,8 @@ export const ICONS = {
   condividi: svg(`<path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M8 11H6a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 18 11h-2"/>`),
   stampa: svg(`<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/>`),
   indietro: svg(`<path d="M14.5 5.5L8 12l6.5 6.5"/>`),
+  piu: svg(`<path d="M12 6v12M6 12h12"/>`),
+  meno: svg(`<path d="M6 12h12"/>`),
   su: svg(`<path d="M6 14l6-6 6 6"/>`),
   giu: svg(`<path d="M6 10l6 6 6-6"/>`),
   x: svg(`<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>`),
