@@ -238,7 +238,6 @@ function vistaRicetta(id) {
       <a class="btn ghost" href="#/" id="indietro">${icon("indietro")}<span>Ricette</span></a>
       <span class="spacer"></span>
       <button class="btn ghost" id="condividi" aria-label="Condividi">${icon("condividi")}<span>Condividi</span></button>
-      <button class="btn ghost" id="stampa" aria-label="Stampa">${icon("stampa")}<span>Stampa</span></button>
       ${stato.editor ? `<a class="btn" href="${linkModifica(r)}">${icon("matita")}<span>Modifica</span></a>` : ""}
     </div>
     <article class="card recipe">
@@ -318,7 +317,6 @@ function vistaRicetta(id) {
     applica();
   }
 
-  app.querySelector("#stampa").onclick = () => window.print();
   app.querySelector("#condividi").onclick = async () => {
     const url = location.href.split("#")[0] + linkRicetta(r);
     if (navigator.share) {

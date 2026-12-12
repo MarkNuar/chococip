@@ -315,8 +315,8 @@ textarea.riga-in { resize: none; overflow: hidden; line-height: 1.45; display: b
 @media print { .ingr li.sotto { break-before: column; border-top: 1.5px dotted var(--rosa-linea); } }
 
 @media (max-width: 520px) {
-  #condividi span:not(.ic), #stampa span:not(.ic) { display: none; }
-  #condividi, #stampa { padding: 6px 14px; }
+  #condividi span:not(.ic) { display: none; }
+  #condividi { padding: 6px 14px; }
 }
 
 /* pulsanti +/− delle porzioni: icona centrata, "−" disattivato al minimo */
