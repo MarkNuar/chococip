@@ -247,7 +247,7 @@ function vistaRicetta(id) {
       <h1 class="titolo">${esc(r.titolo)}</h1>
 
       <h2 class="sez">${icon("cioccolato", "sez-ic")}<span>Ingredienti</span>${icon("cioccolato", "sez-ic")}</h2>
-      <ul class="ingr" id="ingr"></ul>
+      <div class="ingr-wrap" id="ingr"><ul class="ingr" id="ingr-a"></ul><ul class="ingr" id="ingr-b"></ul></div>
       <div class="porzioni">
         <span class="lbl">Porzioni</span>
         ${P ? `
@@ -275,13 +275,23 @@ function vistaRicetta(id) {
     ${r.modificata_il ? `<p class="meta no-print">Ultima modifica: ${formatData(r.modificata_il)}${r.modificata_da ? " · " + esc(r.modificata_da) : ""}</p>` : ""}`;
   hydrateIcons(app);
 
-  const ul = app.querySelector("#ingr");
+  // Due colonne costruite a mano (come nei PDF): la seconda parte da un eventuale
+  // sotto-titolo "Per la versione …:", altrimenti a metà lista. Niente CSS multi-colonna,
+  // che in stampa su iPhone sbordava fuori dalla cornice.
+  const sotto = (i) => !i.quantita && /:\s*$/.test(i.nome);
+  const n = r.ingredienti.length;
+  let taglio = r.ingredienti.findIndex((i, k) => k > 0 && sotto(i));
+  if (taglio < 0) taglio = Math.ceil(n / 2);
+  const ulA = app.querySelector("#ingr-a"), ulB = app.querySelector("#ingr-b");
+  ulB.hidden = taglio >= n;
   const disegnaIngr = (f) => {
-    ul.innerHTML = r.ingredienti.map((i) => {
-      if (!i.quantita && /:\s*$/.test(i.nome)) return `<li class="sotto">${esc(i.nome)}</li>`;
+    const riga = (i) => {
+      if (sotto(i)) return `<li class="sotto">${esc(i.nome)}</li>`;
       const q = scalaQuantita(i.quantita, f);
       return `<li><span>${esc(i.nome)}${q ? ` – <b class="${f !== 1 ? "scaled" : ""}">${esc(q)}</b>` : ""}</span></li>`;
-    }).join("");
+    };
+    ulA.innerHTML = r.ingredienti.slice(0, taglio).map(riga).join("");
+    ulB.innerHTML = r.ingredienti.slice(taglio).map(riga).join("");
   };
   disegnaIngr(1);
 

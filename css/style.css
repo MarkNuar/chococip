@@ -179,10 +179,11 @@ main { max-width: 900px; margin: 0 auto; padding: 16px 12px; outline: none; }
 .ingr li { border-bottom: 1.5px dotted var(--rosa-linea); padding: 5px 2px; min-height: var(--lh); break-inside: avoid; }
 .ingr b { font-weight: 400; }
 .ingr b.scaled { color: var(--teal-scuro); }
-@media (min-width: 640px) {
-  .ingr { columns: 2; column-gap: 48px; border-top: 0; }
-  .ingr li:first-child { border-top: 1.5px dotted var(--rosa-linea); }
-  .ingr li { display: block; }
+.ingr-wrap { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ingr-wrap .ingr + .ingr { border-top: 0; }           /* su telefono: una lista sola, di seguito */
+@media (min-width: 640px), print {
+  .ingr-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  .ingr-wrap .ingr + .ingr { border-top: 1.5px dotted var(--rosa-linea); }
 }
 
 .porzioni { display: flex; align-items: baseline; gap: 10px; border-bottom: 1.5px dotted var(--rosa-linea); padding: 8px 2px 4px; margin-top: 6px; }
@@ -209,7 +210,7 @@ main { max-width: 900px; margin: 0 auto; padding: 16px 12px; outline: none; }
 .passi li::before { content: counter(p) ". "; }
 .passi::after {
   content: ""; display: block; height: calc(var(--lh) * 3);
-  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 1.5px), var(--rosa-linea) calc(var(--lh) - 1.5px) var(--lh));
+  background: repeating-linear-gradient(to bottom, var(--carta) 0 calc(var(--lh) - 1.5px), var(--rosa-linea) calc(var(--lh) - 1.5px) var(--lh));
 }
 
 .note { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; }
@@ -303,16 +304,13 @@ textarea.riga-in { resize: none; overflow: hidden; line-height: 1.45; display: b
   main { padding: 0; max-width: none; }
   .card { box-shadow: none; margin: 0; padding: 12mm 14mm 12mm; }
   .card::before { inset: 6mm; }
-  .ingr { columns: 2; column-gap: 12mm; border-top: 0; }
-  .ingr li:first-child { border-top: 1.5px dotted var(--rosa-linea); }
+  .ingr-wrap { column-gap: 12mm; }
   .recipe .porzioni { margin-left: calc(50% + 6mm); }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* sotto-titoli negli ingredienti (es. "Per la versione cookies:") */
 .ingr li.sotto { color: var(--teal-scuro); font-size: 16px; padding-top: 8px; }
-@media (min-width: 640px) { .ingr li.sotto { break-before: column; border-top: 1.5px dotted var(--rosa-linea); } }
-@media print { .ingr li.sotto { break-before: column; border-top: 1.5px dotted var(--rosa-linea); } }
 
 @media (max-width: 520px) {
   #condividi span:not(.ic) { display: none; }
