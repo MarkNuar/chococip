@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#fdf6f4">
   <title>Ricettario</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -30,6 +30,12 @@
   <a id="fab" class="fab" href="#/nuova" hidden aria-label="Nuova ricetta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script>
+    // Blocca il pinch-zoom in Safari (ignora user-scalable=no); altrove non fa nulla.
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
+      document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+    });
+  </script>
   <script src="js/config.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>

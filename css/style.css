@@ -18,7 +18,11 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Scorrimento sì, ma niente zoom con due dita o doppio tocco sui touch screen. */
+  touch-action: pan-x pan-y;
+}
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--mano); font-size: 18px; line-height: 1.45;
