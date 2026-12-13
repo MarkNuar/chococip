@@ -106,6 +106,16 @@ drop policy if exists "eliminazione editor" on public.recipes;
 create policy "eliminazione editor" on public.recipes
   for delete to authenticated using (public.is_editor());
 
--- 5) Aggiungere gli editor (sostituire con le email vere) -------------------
+-- 5) Accesso dal sito (Data API) ---------------------------------------------
+-- I progetti Supabase nuovi non espongono più automaticamente le tabelle al sito:
+-- servono permessi espliciti. Le regole RLS qui sopra decidono poi COSA si può fare.
+-- (La tabella "editors" resta volutamente esclusa.)
+grant usage on schema public to anon, authenticated;
+grant select on public.recipes, public.categories to anon, authenticated;
+grant insert, update, delete on public.recipes, public.categories to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.is_editor() to anon, authenticated;
+
+-- 6) Aggiungere gli editor (sostituire con le email vere) -------------------
 -- insert into public.editors (email) values ('email-della-tua-ragazza@esempio.it');
 -- insert into public.editors (email) values ('tua-email@esempio.it');

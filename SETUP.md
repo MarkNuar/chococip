@@ -26,7 +26,7 @@ Without Supabase configured the site runs in **demo mode** (data from `demo/rice
    ```
 7. **Project Settings → API**: copy the Project URL and the *publishable* (or legacy *anon*) key into `js/config.js`.
 
-Security model: the key in `config.js` is public by design. Row Level Security lets anyone read, but only logged-in users whose email is in `editors` can write. Sign-ups are off, so nobody can create an account.
+Security model: the key in `config.js` is public by design. `schema.sql` grants the site explicit access to `recipes` and `categories` (new Supabase projects no longer expose tables automatically); `editors` stays private. Row Level Security lets anyone read, but only logged-in users whose email is in `editors` can write. Sign-ups are off, so nobody can create an account.
 
 ### 2. GitHub Pages
 Push this folder to a repo, then **Settings → Pages → Deploy from a branch → `main` / root**.
