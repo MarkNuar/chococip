@@ -8,6 +8,9 @@ const app = document.getElementById("app");
 const stato = { ricette: [], categorie: [], caricato: false, errore: null, utente: null, editor: false };
 let editorSporco = false;
 let ultimoHash = location.hash;
+// Lista ricette da cui si è arrivati (con categoria/ricerca): il pulsante "Ricette" torna lì,
+// sempre alla lista e mai alla pagina precedente (es. il modulo di una nuova ricetta).
+let ultimaLista = "#/";
 let ignoraProssimo = false;
 
 // ------------------------------------------------------------ utilità
@@ -157,6 +160,7 @@ function vistaErrore() {
 // ------------------------------------------------------------ HOME
 function vistaHome(params) {
   document.title = NOME_SITO;
+  ultimaLista = params.toString() ? `#/?${params}` : "#/";
   let scelta = stato.categorie.find((c) => slug(c.nome) === params.get("c")) || null;
   let testo = params.get("q") || "";
   const conta = (c) => stato.ricette.filter((r) => r.categoria_id === c.id).length;
@@ -188,6 +192,7 @@ function vistaHome(params) {
     const h = "#/" + (p.toString() ? "?" + p : "");
     history.replaceState(null, "", h);
     ultimoHash = h;
+    ultimaLista = h;
   };
 
   const disegna = () => {
@@ -254,7 +259,7 @@ function vistaRicetta(id) {
 
   app.innerHTML = `
     <div class="toolbar no-print">
-      <a class="btn ghost" href="#/" id="indietro">${icon("indietro")}<span>Ricette</span></a>
+      <a class="btn ghost" href="${ultimaLista}" id="indietro">${icon("indietro")}<span>Ricette</span></a>
       <span class="spacer"></span>
       <button class="btn ghost" id="condividi" aria-label="Condividi">${icon("condividi")}<span>Condividi</span></button>
       ${stato.editor ? `<a class="btn" href="${linkModifica(r)}">${icon("matita")}<span>Modifica</span></a>` : ""}
@@ -354,11 +359,6 @@ function vistaRicetta(id) {
     }
     try { await navigator.clipboard.writeText(url); toast("Link copiato!"); }
     catch { prompt("Copia il link della ricetta:", url); }
-  };
-  app.querySelector("#indietro").onclick = (e) => {
-    if (sessionStorage.getItem("ricettario-nav")) { // torna alla lista con i filtri di prima
-      e.preventDefault(); history.back();
-    }
   };
 }
 
@@ -648,7 +648,6 @@ window.addEventListener("hashchange", () => {
     return;
   }
   editorSporco = false;
-  sessionStorage.setItem("ricettario-nav", "1");
   ultimoHash = location.hash;
   route();
 });
