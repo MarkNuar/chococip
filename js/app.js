@@ -30,6 +30,17 @@ function trovaRicetta(param) {
 const categoriaDi = (r) => stato.categorie.find((c) => c.id === r.categoria_id) || null;
 const iconaRicetta = (r) => categoriaDi(r)?.icona || "caramella";
 const linkCategoria = (c) => `#/?c=${slug(c.nome)}`;
+const ricetteIn = (c) => stato.ricette.filter((r) => r.categoria_id === c.id).length;
+async function eliminaCategoria(c) {
+  if (ricetteIn(c) > 0) { toast("La categoria contiene ancora ricette."); return false; }
+  if (!confirm(`Eliminare la categoria «${c.nome}»?`)) return false;
+  try {
+    await db.eliminaCategoria(c.id);
+    stato.categorie = stato.categorie.filter((x) => x.id !== c.id);
+    toast(`Categoria «${c.nome}» eliminata.`);
+    return true;
+  } catch (ex) { toast(ex.message); return false; }
+}
 
 function toast(msg) {
   const t = document.getElementById("toast");
@@ -200,6 +211,14 @@ function vistaHome(params) {
           ${categoriaDi(r) ? `<span class="mini-tags"><span class="tag">${esc(categoriaDi(r).nome)}</span></span>` : ""}
         </span>
       </a>`).join("") : `<p class="empty">Nessuna ricetta trovata.${stato.editor ? ` <a href="#/nuova">Aggiungine una</a>` : ""}</p>`;
+    // categoria scelta e vuota: chi può modificare la può eliminare
+    if (stato.editor && scelta && !q && ricetteIn(scelta) === 0) {
+      app.querySelector("#grid").insertAdjacentHTML("beforeend", `
+        <p class="empty"><button type="button" class="btn danger" id="del-cat">${icon("cestino")}<span>Elimina la categoria «${esc(scelta.nome)}»</span></button></p>`);
+      app.querySelector("#del-cat").onclick = async () => {
+        if (await eliminaCategoria(scelta)) { scelta = null; aggiornaUrl(); vistaHome(new URLSearchParams()); }
+      };
+    }
   };
 
   app.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
@@ -442,7 +461,7 @@ function vistaEditor(id) {
       <div class="actions">
         <button class="btn" type="submit" id="salva">Salva</button>
         <a class="btn ghost" href="${orig ? linkRicetta(orig) : "#/"}">Annulla</a>
-        ${orig ? `<span class="spacer"></span><button type="button" class="btn danger" id="elimina">Elimina</button>` : ""}
+        ${orig ? `<span class="spacer"></span><button type="button" class="btn danger" id="elimina">${icon("cestino")}<span>Elimina ricetta</span></button>` : ""}
       </div>
     </form>`;
 
@@ -456,12 +475,22 @@ function vistaEditor(id) {
   const ncErr = app.querySelector("#nc-err");
   const disegnaCat = () => {
     boxCat.innerHTML = stato.categorie.map((c) => `
-      <button type="button" class="cat" role="radio" data-id="${c.id}" aria-checked="${b.categoria_id === c.id}" aria-pressed="${b.categoria_id === c.id}">
-        ${icon(c.icona)}<span>${esc(c.nome)}</span></button>`).join("") +
+      <span class="cat-wrap">
+        <button type="button" class="cat" role="radio" data-id="${c.id}" aria-checked="${b.categoria_id === c.id}" aria-pressed="${b.categoria_id === c.id}">
+          ${icon(c.icona)}<span>${esc(c.nome)}</span></button>${ricetteIn(c) === 0
+          ? `<button type="button" class="cat-del" data-del="${c.id}" aria-label="Elimina la categoria ${esc(c.nome)}" title="Categoria vuota: eliminala">${icon("x")}</button>` : ""}
+      </span>`).join("") +
       `<button type="button" class="cat nuova" id="nc-apri" ${pannello.hidden ? "" : "hidden"}>+ Nuova categoria</button>`;
     boxCat.querySelectorAll("[data-id]").forEach((el) => el.onclick = () => {
       const id = Number(el.dataset.id);
       b.categoria_id = b.categoria_id === id ? null : id; sporca(); disegnaCat();
+    });
+    boxCat.querySelectorAll("[data-del]").forEach((el) => el.onclick = async () => {
+      const c = stato.categorie.find((x) => x.id === Number(el.dataset.del));
+      if (c && await eliminaCategoria(c)) {
+        if (b.categoria_id === c.id) b.categoria_id = null;
+        disegnaCat();
+      }
     });
     const apri = boxCat.querySelector("#nc-apri");
     if (apri) apri.onclick = () => { pannello.hidden = false; disegnaCat(); disegnaIcone(); ncNome.focus(); };

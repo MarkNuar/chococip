@@ -339,3 +339,13 @@ textarea.riga-in { resize: none; overflow: hidden; line-height: 1.45; display: b
 }
 .icon-pick button .ic { width: 100%; height: 100%; }
 .icon-pick button[aria-pressed="true"] { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+
+/* eliminazione categorie vuote (editor) */
+.cat-wrap { position: relative; display: inline-flex; }
+.cat-del {
+  position: absolute; top: -7px; right: -7px; width: 24px; height: 24px; padding: 4px;
+  border-radius: 50%; border: 1.5px solid #efc1bd; background: var(--carta); color: #b8322a;
+  display: grid; place-items: center;
+}
+.cat-del .ic { width: 100%; height: 100%; }
+.btn.danger .ic { width: 20px; height: 20px; }

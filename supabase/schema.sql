@@ -74,8 +74,19 @@ create policy "lettura pubblica" on public.categories
   for select to anon, authenticated using (true);
 
 drop policy if exists "gestione editor" on public.categories;
-create policy "gestione editor" on public.categories
-  for all to authenticated using (public.is_editor()) with check (public.is_editor());
+drop policy if exists "inserimento categorie editor" on public.categories;
+create policy "inserimento categorie editor" on public.categories
+  for insert to authenticated with check (public.is_editor());
+drop policy if exists "modifica categorie editor" on public.categories;
+create policy "modifica categorie editor" on public.categories
+  for update to authenticated using (public.is_editor()) with check (public.is_editor());
+-- una categoria si può eliminare solo se non contiene ricette
+drop policy if exists "eliminazione categorie vuote" on public.categories;
+create policy "eliminazione categorie vuote" on public.categories
+  for delete to authenticated using (
+    public.is_editor()
+    and not exists (select 1 from public.recipes r where r.categoria_id = categories.id)
+  );
 
 alter table public.recipes enable row level security;
 

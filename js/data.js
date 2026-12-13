@@ -63,6 +63,11 @@ async function creaSupabase() {
       err(error);
       return data;
     },
+    async eliminaCategoria(id) {
+      const { error, count } = await sb.from("categories").delete({ count: "exact" }).eq("id", id);
+      err(error);
+      if (count === 0) throw new Error("Impossibile eliminare: la categoria contiene ancora ricette.");
+    },
     async aggiungiCategoria({ nome, icona }) {
       const { data, error } = await sb.from("categories").insert({ nome, icona }).select("id,nome,icona,ordine").single();
       if (error && /duplicate|unique/i.test(error.message)) throw new Error("Esiste già una categoria con questo nome.");
@@ -150,6 +155,11 @@ function creaDemo() {
       let c = null;
       try { c = JSON.parse(localStorage.getItem(KEY_C)); } catch { /* ignora */ }
       return [...(c || CATEGORIE_BASE)].sort(ordinaCat);
+    },
+    async eliminaCategoria(id) {
+      if ((await tutte()).some((r) => r.categoria_id === id)) throw new Error("Impossibile eliminare: la categoria contiene ancora ricette.");
+      const c = (await this.categorie()).filter((x) => x.id !== id);
+      try { localStorage.setItem(KEY_C, JSON.stringify(c)); } catch { /* ignora */ }
     },
     async aggiungiCategoria({ nome, icona }) {
       const c = await this.categorie();
